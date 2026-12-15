@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Prescriba · Mis Indicaciones ({{ patient.full_name }}){% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h3 class="fw-bold mb-0" style="color:#144B5C;">Hola, {{ patient.full_name }}</h3>
+    <p class="small text-muted mb-0">Portal del Paciente · Sesión cifrada con expiración automática (15 min).</p>
+  </div>
+  <form method="post" action="{{ url_for('patient_portal.portal_logout') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+    <button type="submit" class="btn btn-sm btn-outline-danger">Cerrar Portal</button>
+  </form>
+</div>
+
+<div class="card prescriba-card shadow-sm p-3">
+  <h6 class="fw-bold mb-3" style="color:#144B5C;">Indicaciones y Recetas Recientes</h6>
+  {% for r in ped_records %}
+  <div class="p-3 border rounded mb-2 bg-white">
+    <div class="small text-muted">{{ r.consultation_date }} · Pediatría</div>
+    <div class="fw-semibold">{{ r.diagnosis }}</div>
+    <div class="small mt-1">{{ r.prescription }}</div>
+  </div>
+  {% endfor %}
+  {% for r in opt_records %}
+  <div class="p-3 border rounded mb-2 bg-white">
+    <div class="small text-muted">{{ r.consultation_date }} · Optometría</div>
+    <div class="fw-semibold">{{ r.diagnosis }}</div>
+  </div>
+  {% endfor %}
+  {% for s in peri_studies %}
+  <div class="p-3 border rounded mb-2 bg-white">
+    <div class="small text-muted">{{ s.study_date }} · Perinatología ({{ s.trimester }} · EG {{ s.gestational_age_raw }})</div>
+    <div class="small">{{ s.clinical_notes }}</div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

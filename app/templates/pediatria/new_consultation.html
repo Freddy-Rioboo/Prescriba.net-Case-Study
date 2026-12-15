@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Prescriba · Nueva Consulta Pediátrica{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card prescriba-card shadow-sm p-4">
+      <h4 class="fw-bold mb-1" style="color:#144B5C;">Consulta Pediátrica · {{ patient.full_name }}</h4>
+      <p class="small text-muted mb-3">Antropometría normalizada automáticamente con cálculo de IMC y percentiles OMS LMS en backend.</p>
+
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+        <input type="hidden" name="consultation_mode" value="{{ mode }}">
+        <div class="row g-2 mb-3">
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Fecha</label>
+            <input type="date" name="consultation_date" value="{{ today }}" class="form-control form-control-sm">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Peso (ej. 11.4 kg)</label>
+            <input type="text" id="weightInput" name="weight" value="11.4 kg" class="form-control form-control-sm" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Talla (ej. 83 cm)</label>
+            <input type="text" name="height" value="83.0 cm" class="form-control form-control-sm" required>
+          </div>
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Perímetro Cefálico</label>
+            <input type="text" name="circumference_head" value="47.8 cm" class="form-control form-control-sm">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Temperatura</label>
+            <input type="text" name="temperature" value="36.8 °C" class="form-control form-control-sm">
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Motivo de Consulta</label>
+          <textarea name="reason" rows="2" class="form-control form-control-sm">{{ prefill_reason }}</textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Diagnóstico (Cifrado AES-256-GCM)</label>
+          <input type="text" name="diagnosis" class="form-control form-control-sm" placeholder="Ej. Control sano / Faringoamigdalitis viral" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Prescripción e Indicaciones</label>
+          <textarea id="prescriptionField" name="prescription" rows="4" class="form-control form-control-sm" placeholder="Usa la calculadora de dosis segura a la derecha para insertar automáticamente..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 fw-semibold">Guardar Consulta y Calcular Percentiles OMS</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card prescriba-card shadow-sm p-4 border-info">
+      <span class="badge brand-badge mb-2 align-self-start">DOSE CEILING SAFETY ENGINE</span>
+      <h5 class="fw-bold mb-2" style="color:#144B5C;">Calculadora Posológica Pediátrica</h5>
+      <p class="small text-muted">Verifica automáticamente topes máximos por toma y por día (ej. prueba con 75 kg para ver la alerta de techo de seguridad).</p>
+
+      <div class="mb-2">
+        <label class="form-label small fw-semibold">Fármaco</label>
+        <select id="calcDrug" class="form-select form-select-sm">
+          {% for key, item in drug_catalog.items() %}
+          <option value="{{ key }}">{{ item.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label small fw-semibold">Peso del Paciente (kg)</label>
+        <input type="number" step="0.1" id="calcWeight" value="11.4" class="form-control form-control-sm">
+      </div>
+      <button type="button" id="btnCalcDose" class="btn btn-sm btn-outline-primary w-100 mb-3">Calcular Dosis Segura</button>
+
+      <div id="doseResultBox" class="d-none p-3 rounded border bg-light small">
+        <div id="doseAlertBanner" class="alert alert-warning py-1 px-2 small d-none mb-2"></div>
+        <div id="doseSummaryText" class="mb-2"></div>
+        <button type="button" id="btnInsertDose" class="btn btn-sm btn-success w-100">Insertar en Prescripción →</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  let lastPrescriptionLine = '';
+  document.getElementById('btnCalcDose').addEventListener('click', async () => {
+    const resp = await fetch("{{ url_for('pediatria.api_dose_calculator') }}", {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRFToken': document.querySelector('meta[name="csrf-token"]').content
+      },
+      body: JSON.stringify({
+        drug_key: document.getElementById('calcDrug').value,
+        weight_kg: parseFloat(document.getElementById('calcWeight').value || '0')
+      })
+    });
+    const data = await resp.json();
+    const box = document.getElementById('doseResultBox');
+    const alertEl = document.getElementById('doseAlertBanner');
+    box.classList.remove('d-none');
+    if (!data.ok) {
+      alertEl.textContent = data.error;
+      alertEl.classList.remove('d-none');
+      return;
+    }
+    const r = data.result;
+    lastPrescriptionLine = r.prescription_text || '';
+    if (r.ceiling_applied) {
+      alertEl.textContent = (r.warnings && r.warnings[0]) || '⚠ Alerta Dose Ceiling: dosis limitada automáticamente al techo máximo seguro.';
+      alertEl.classList.remove('d-none');
+    } else {
+      alertEl.classList.add('d-none');
+    }
+    document.getElementById('doseSummaryText').innerHTML =
+      `<strong>${r.drug_name}</strong><br>Por toma: <strong>${r.safe_single_dose_mg} mg</strong> (${r.safe_volume_ml} ml) · Diario: <strong>${r.safe_daily_dose_mg} mg</strong>`;
+  });
+
+  document.getElementById('btnInsertDose').addEventListener('click', () => {
+    const field = document.getElementById('prescriptionField');
+    field.value = (field.value ? field.value + '\n' : '') + lastPrescriptionLine;
+  });
+</script>
+{% endblock %}

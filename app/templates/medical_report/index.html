@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Prescriba · Informes Médicos (nh3 Anti-XSS){% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card prescriba-card shadow-sm p-4">
+      <span class="badge brand-badge mb-2 align-self-start">NH3 STORED-XSS PROTECTION [SEC-01]</span>
+      <h5 class="fw-bold mb-2" style="color:#144B5C;">Nuevo Informe Médico</h5>
+      <p class="small text-muted">El HTML clínico pasa por sanitización estricta <code>nh3.clean()</code> antes de cifrarse con AES-256-GCM (elimina <code>&lt;script&gt;</code>, <code>onerror</code> e <code>&lt;iframe&gt;</code>).</p>
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+        <div class="mb-2">
+          <label class="small fw-semibold">Paciente</label>
+          <select name="patient_id" class="form-select form-select-sm" required>
+            {% for p in patients %}
+            <option value="{{ p.id }}">{{ p.full_name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-2">
+          <label class="small fw-semibold">Título</label>
+          <input type="text" name="title" class="form-control form-control-sm" value="Informe de Evolución Clínica" required>
+        </div>
+        <div class="mb-3">
+          <label class="small fw-semibold">Contenido HTML</label>
+          <textarea name="report_html" rows="4" class="form-control form-control-sm">&lt;p&gt;Evolución &lt;strong&gt;favorable&lt;/strong&gt;.&lt;/p&gt;</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm w-100">Sanitizar y Guardar Informe</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card prescriba-card shadow-sm p-4">
+      <h5 class="fw-bold mb-3" style="color:#144B5C;">Informes Guardados (Cifrados AES-256-GCM)</h5>
+      {% for rep in reports %}
+      <div class="p-3 border rounded mb-3 bg-white">
+        <div class="d-flex justify-content-between">
+          <strong>{{ rep.title }}</strong>
+          <span class="badge brand-badge">{{ rep.patient.full_name }}</span>
+        </div>
+        <div class="small mt-2">{{ rep.report_html | safe }}</div>
+      </div>
+      {% else %}
+      <p class="text-muted small">Sin informes registrados aún.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

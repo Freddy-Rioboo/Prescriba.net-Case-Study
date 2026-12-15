@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Prescriba · Portal del Paciente{% endblock %}
+{% block customcss %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/patient_side.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-4">
+  <div class="col-md-6 col-lg-5">
+    <div class="card prescriba-card shadow-sm p-4">
+      <span class="badge brand-badge mb-2 align-self-start">SHA-256 EXPIRING TOKEN · RATE LIMITED</span>
+      <h4 class="fw-bold mb-1" style="color:#144B5C;">Portal del Paciente</h4>
+      <p class="small text-muted mb-3">Acceso temporal protegido (máx. 5 intentos/min, expiración 7 días, timeout de sesión 15 min).</p>
+
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Nombre del Paciente</label>
+          <input type="text" name="first_name" class="form-control" value="Lucas" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Código Temporal Seguro</label>
+          <input type="text" name="token" class="form-control" value="PRESDEMO2026" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 fw-semibold">Entrar al Portal</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

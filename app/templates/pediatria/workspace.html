@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Prescriba · Pediatría & OMS{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+  <div>
+    <h3 class="fw-bold mb-1" style="color:#144B5C;">Módulo de Pediatría · OMS LMS & Dose Ceiling</h3>
+    <p class="small text-muted mb-0">Edad neonatal en días (&lt;30d), edad corregida AAP en prematuros (&le;37 sem), 5 curvas OMS y calculadora con techos máximos.</p>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card prescriba-card shadow-sm">
+      <div class="card-header bg-white fw-bold" style="color:#144B5C;">Pacientes Pediátricos</div>
+      <div class="list-group list-group-flush">
+        {% for p in patients %}
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <div class="fw-semibold">{{ p.full_name }}</div>
+            <div class="small text-muted">
+              Edad: <strong>{{ p.age or '—' }}</strong>
+              {% if p.corrected_age %} · <span class="text-info fw-semibold">Corregida AAP: {{ p.corrected_age }}</span>{% endif %}
+            </div>
+          </div>
+          <div class="d-flex gap-1">
+            <a href="{{ url_for('pediatria.patient_detail', patient_id=p.id) }}" class="btn btn-sm btn-outline-primary">Curvas OMS</a>
+            <a href="{{ url_for('pediatria.new_consultation', patient_id=p.id) }}" class="btn btn-sm btn-primary">+ Control</a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card prescriba-card shadow-sm">
+      <div class="card-header bg-white fw-bold" style="color:#144B5C;">Consultas Pediátricas Recientes (Cifradas AES-256-GCM)</div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Fecha</th>
+              <th>Paciente</th>
+              <th>Antropometría / IMC</th>
+              <th>Diagnóstico</th>
+              <th>PDF</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in recent_records %}
+            <tr>
+              <td class="small">{{ r.consultation_date }}</td>
+              <td class="fw-semibold">{{ r.patient.full_name }}</td>
+              <td class="small">
+                {{ r.weight or '—' }} / {{ r.height or '—' }}
+                {% if r.bmi %}<br><span class="badge brand-badge">IMC {{ r.bmi }}</span>{% endif %}
+              </td>
+              <td class="small">{{ r.diagnosis or '—' }}</td>
+              <td>
+                <a href="{{ url_for('pediatria.download_prescription_pdf', record_id=r.id) }}" target="_blank" class="btn btn-sm btn-outline-danger">PDF</a>
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-center text-muted py-3">Sin registros aún.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Prescriba · Nueva Consulta Optometría{% endblock %}
+
+{% block content %}
+<div class="card prescriba-card shadow-sm p-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h4 class="fw-bold mb-0" style="color:#144B5C;">Consulta Optométrica · {{ patient.full_name }}</h4>
+      <p class="small text-muted mb-0">Validación estricta en pasos de 0.25 D, ADD positivo [+0.50, +4.00] y transposición esferocilíndrica.</p>
+    </div>
+    <button type="button" id="btnTransposeOD" class="btn btn-sm btn-outline-info">Transponer Cilindro OD</button>
+  </div>
+
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <div class="p-3 border rounded bg-light">
+          <h6 class="fw-bold text-primary">Ojo Derecho (OD)</h6>
+          <div class="row g-2">
+            <div class="col-3"><label class="small">Esfera</label><input id="odSph" name="od_sphere" value="{{ form_data.get('od_sphere', '-1.50') }}" class="form-control form-control-sm"></div>
+            <div class="col-3"><label class="small">Cilindro</label><input id="odCyl" name="od_cylinder" value="{{ form_data.get('od_cylinder', '-0.75') }}" class="form-control form-control-sm"></div>
+            <div class="col-3"><label class="small">Eje (1-180)</label><input id="odAxis" name="od_axis" value="{{ form_data.get('od_axis', '180') }}" class="form-control form-control-sm"></div>
+            <div class="col-3"><label class="small">ADD (+)</label><input name="od_add" value="{{ form_data.get('od_add', '+1.50') }}" class="form-control form-control-sm"></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="p-3 border rounded bg-light">
+          <h6 class="fw-bold text-primary">Ojo Izquierdo (OI)</h6>
+          <div class="row g-2">
+            <div class="col-3"><label class="small">Esfera</label><input name="oi_sphere" value="{{ form_data.get('oi_sphere', '-1.25') }}" class="form-control form-control-sm"></div>
+            <div class="col-3"><label class="small">Cilindro</label><input name="oi_cylinder" value="{{ form_data.get('oi_cylinder', '-0.50') }}" class="form-control form-control-sm"></div>
+            <div class="col-3"><label class="small">Eje (1-180)</label><input name="oi_axis" value="{{ form_data.get('oi_axis', '175') }}" class="form-control form-control-sm"></div>
+            <div class="col-3"><label class="small">ADD (+)</label><input name="oi_add" value="{{ form_data.get('oi_add', '+1.50') }}" class="form-control form-control-sm"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-2 mb-3">
+      <div class="col-md-4"><label class="small fw-semibold">PIO OD (mmHg)</label><input type="number" step="0.5" name="iop_od" value="16.0" class="form-control form-control-sm"></div>
+      <div class="col-md-4"><label class="small fw-semibold">PIO OI (mmHg)</label><input type="number" step="0.5" name="iop_oi" value="16.5" class="form-control form-control-sm"></div>
+      <div class="col-md-4"><label class="small fw-semibold">Distancia Pupilar (mm)</label><input type="number" step="0.5" name="pupillary_distance_mm" value="62.0" class="form-control form-control-sm"></div>
+    </div>
+
+    <div class="mb-2"><label class="small fw-semibold">Antecedentes (Cifrado AES-GCM)</label><input name="personal_antecedents" class="form-control form-control-sm" value="Sin antecedentes oculares quirúrgicos"></div>
+    <div class="mb-3"><label class="small fw-semibold">Diagnóstico (Cifrado AES-GCM)</label><input name="diagnosis" class="form-control form-control-sm" value="Astigmatismo miópico + presbicia" required></div>
+    <button type="submit" class="btn btn-primary w-100 fw-semibold">Validar y Guardar Consulta Optométrica</button>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.getElementById('btnTransposeOD').addEventListener('click', async () => {
+    const resp = await fetch("{{ url_for('optometry.api_transpose') }}", {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRFToken': document.querySelector('meta[name="csrf-token"]').content
+      },
+      body: JSON.stringify({
+        sphere: document.getElementById('odSph').value,
+        cylinder: document.getElementById('odCyl').value,
+        axis: document.getElementById('odAxis').value
+      })
+    });
+    const data = await resp.json();
+    if (data.ok) {
+      document.getElementById('odSph').value = data.result.sphere;
+      document.getElementById('odCyl').value = data.result.cylinder;
+      document.getElementById('odAxis').value = data.result.axis;
+    }
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Prescriba · Optometría{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+  <div>
+    <h3 class="fw-bold mb-1" style="color:#144B5C;">Módulo de Optometría · AES-256-GCM & Validación Óptica</h3>
+    <p class="small text-muted mb-0">Pasos de 0.25 D, ADD positivo [+0.50, +4.00], alertas de glaucoma (PIO &ge; 22 mmHg), órdenes de taller y PDF independiente de receta óptica.</p>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-4">
+    <div class="card prescriba-card shadow-sm">
+      <div class="card-header bg-white fw-bold" style="color:#144B5C;">Pacientes de Optometría</div>
+      <div class="list-group list-group-flush">
+        {% for p in patients %}
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <div class="fw-semibold">{{ p.full_name }}</div>
+            <div class="small text-muted">{{ p.age or '—' }} · {{ p.patient_dni or '' }}</div>
+          </div>
+          <a href="{{ url_for('optometry.new_consultation', patient_id=p.id) }}" class="btn btn-sm btn-primary">+ Consulta RX</a>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card prescriba-card shadow-sm">
+      <div class="card-header bg-white fw-bold" style="color:#144B5C;">Consultas Optométricas (100% Cifradas en Disco [SEC-04])</div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Paciente</th>
+              <th>PIO (mmHg)</th>
+              <th>Diagnóstico</th>
+              <th>Documentos PDF</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in records %}
+            {% set iop_od_c = classify_iop(r.iop_od) if r.iop_od is not none else None %}
+            <tr>
+              <td class="fw-semibold">{{ r.patient.full_name }}<br><span class="small text-muted">{{ r.consultation_date }}</span></td>
+              <td class="small">
+                OD: <strong>{{ r.iop_od or '—' }}</strong>
+                {% if iop_od_c and iop_od_c.badge_class == 'danger' %}
+                  <span class="badge bg-danger">Glaucoma Alert</span>
+                {% endif %}
+                <br>OI: <strong>{{ r.iop_oi or '—' }}</strong>
+              </td>
+              <td class="small">{{ r.diagnosis or '—' }}</td>
+              <td class="d-flex flex-column gap-1">
+                <a href="{{ url_for('optometry.download_glasses_prescription_pdf', record_id=r.id) }}" target="_blank" class="btn btn-sm btn-outline-primary">Receta Óptica (Privada)</a>
+                <a href="{{ url_for('optometry.download_clinical_report_pdf', record_id=r.id) }}" target="_blank" class="btn btn-sm btn-outline-secondary">Informe Clínico</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card prescriba-card shadow-sm">
+  <div class="card-header bg-white fw-bold" style="color:#144B5C;">Órdenes de Trabajo de Taller Óptico</div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr><th>Paciente</th><th>Diseño / Material</th><th>DP (OD/OI)</th><th>Total / Abonado / Saldo</th><th>Estado</th></tr>
+      </thead>
+      <tbody>
+        {% for o in orders %}
+        <tr>
+          <td class="fw-semibold">{{ o.patient.full_name }}</td>
+          <td class="small">{{ o.lens_design }} · {{ o.lens_material }}</td>
+          <td class="small">{{ o.od_dp }} / {{ o.oi_dp }} mm</td>
+          <td class="small">${{ o.total_amount }} / ${{ o.paid_amount }} / <strong>${{ o.balance_amount }}</strong></td>
+          <td><span class="badge bg-info text-dark">{{ o.status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Prescriba · Estudio Perinatológico & Parser PDF{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card prescriba-card shadow-sm p-4 border-info">
+      <span class="badge brand-badge mb-2 align-self-start">SAFE PDF INGESTION PIPELINE</span>
+      <h5 class="fw-bold mb-2" style="color:#144B5C;">Extracción Automática de Ecografía PDF</h5>
+      <p class="small text-muted">Valida firma binaria <code>%PDF-</code>, aplica timeout anti-DoS, separa <code>CLAV</code> de <code>atrium_mm</code> y promedia arterias oftálmicas <code>(OD+OI)/2</code>.</p>
+
+      <button type="button" id="btnParseSample" class="btn btn-info text-dark fw-semibold w-100 mb-3">
+        ⚡ Probar en Vivo con Ecografía PDF de Muestra (1 Clic)
+      </button>
+
+      <div class="mb-2">
+        <label class="form-label small fw-semibold">O sube tu propio PDF ecográfico:</label>
+        <input type="file" id="pdfUploadInput" accept=".pdf" class="form-control form-control-sm">
+      </div>
+      <button type="button" id="btnParseUpload" class="btn btn-sm btn-outline-primary w-100">Extraer PDF Subido</button>
+
+      <div id="parserStatus" class="mt-3 small"></div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card prescriba-card shadow-sm p-4">
+      <h4 class="fw-bold mb-3" style="color:#144B5C;">Nuevo Estudio ({{ trimester }}) · {{ patient.full_name }}</h4>
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+        <input type="hidden" name="trimester" value="{{ trimester }}">
+        <div class="row g-2 mb-2">
+          <div class="col-md-4"><label class="small fw-semibold">Edad Gestacional (ej. 28+4)</label><input id="f_ga" name="gestational_age_raw" value="28+4" class="form-control form-control-sm" required></div>
+          <div class="col-md-4"><label class="small fw-semibold">DBP / BPD (mm)</label><input id="f_bpd" name="bpd_mm" class="form-control form-control-sm"></div>
+          <div class="col-md-4"><label class="small fw-semibold">CC / HC (mm)</label><input id="f_hc" name="hc_mm" class="form-control form-control-sm"></div>
+        </div>
+        <div class="row g-2 mb-2">
+          <div class="col-md-4"><label class="small fw-semibold">CA / AC (mm)</label><input id="f_ac" name="ac_mm" class="form-control form-control-sm"></div>
+          <div class="col-md-4"><label class="small fw-semibold">Fémur / FL (mm)</label><input id="f_fl" name="fl_mm" class="form-control form-control-sm"></div>
+          <div class="col-md-4"><label class="small fw-semibold">Peso Fetal / EFW (g)</label><input id="f_efw" name="efw_g" class="form-control form-control-sm"></div>
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-md-3"><label class="small fw-semibold">Atrio (mm)</label><input id="f_atrium" name="atrium_mm" class="form-control form-control-sm"></div>
+          <div class="col-md-3"><label class="small fw-semibold">IP Umbilical</label><input id="f_ua" name="umbilical_pi" class="form-control form-control-sm"></div>
+          <div class="col-md-3"><label class="small fw-semibold">IP Ductus</label><input id="f_dv" name="ductus_venosus_pi" class="form-control form-control-sm"></div>
+          <div class="col-md-3"><label class="small fw-semibold">Oftálmica Media</label><input id="f_ophth" name="ophthalmic_mean_vps" class="form-control form-control-sm"></div>
+        </div>
+        <div class="mb-3"><label class="small fw-semibold">Notas Clínicas (Cifrado AES-256-GCM)</label><textarea name="clinical_notes" rows="2" class="form-control form-control-sm"></textarea></div>
+        <button type="submit" class="btn btn-primary w-100 fw-semibold">Calcular Percentiles Interpolados y Guardar</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  async function runParser(formData) {
+    const statusEl = document.getElementById('parserStatus');
+    statusEl.innerHTML = '<div class="alert alert-info py-1">Procesando PDF...</div>';
+    const resp = await fetch("{{ url_for('ginecobstetra.api_parse_ultrasound') }}", {
+      method: 'POST',
+      headers: { 'X-CSRFToken': document.querySelector('meta[name="csrf-token"]').content },
+      body: formData
+    });
+    const data = await resp.json();
+    if (!data.ok) {
+      statusEl.innerHTML = `<div class="alert alert-danger py-1">${data.error}</div>`;
+      return;
+    }
+    const f = data.parsed.fields || {};
+    if (f.gestational_age_raw) document.getElementById('f_ga').value = f.gestational_age_raw;
+    if (f.bpd_mm) document.getElementById('f_bpd').value = f.bpd_mm;
+    if (f.hc_mm) document.getElementById('f_hc').value = f.hc_mm;
+    if (f.ac_mm) document.getElementById('f_ac').value = f.ac_mm;
+    if (f.fl_mm) document.getElementById('f_fl').value = f.fl_mm;
+    if (f.efw_g) document.getElementById('f_efw').value = f.efw_g;
+    if (f.atrium_mm) document.getElementById('f_atrium').value = f.atrium_mm;
+    if (f.umbilical_pi) document.getElementById('f_ua').value = f.umbilical_pi;
+    if (f.ductus_venosus_pi) document.getElementById('f_dv').value = f.ductus_venosus_pi;
+    if (f.ophthalmic_mean_vps) document.getElementById('f_ophth').value = f.ophthalmic_mean_vps;
+    statusEl.innerHTML = `<div class="alert alert-success py-1">✔ Extraídos ${Object.keys(f).length} campos biométricos (CLAV aislado de Atrium · Oftálmica promediada).</div>`;
+  }
+
+  document.getElementById('btnParseSample').addEventListener('click', () => {
+    const fd = new FormData();
+    fd.append('use_sample', '1');
+    runParser(fd);
+  });
+  document.getElementById('btnParseUpload').addEventListener('click', () => {
+    const input = document.getElementById('pdfUploadInput');
+    if (!input.files.length) return;
+    const fd = new FormData();
+    fd.append('ultrasound_pdf', input.files[0]);
+    runParser(fd);
+  });
+</script>
+{% endblock %}
