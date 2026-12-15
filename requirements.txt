@@ -1,0 +1,29 @@
+# Core Web Framework & ORM
+Flask==3.1.1
+Flask-SQLAlchemy==3.1.1
+SQLAlchemy==2.0.41
+Flask-Login==0.6.3
+Flask-WTF==1.2.2
+WTForms==3.2.1
+Werkzeug==3.1.3
+Jinja2==3.1.6
+
+# Security, Cryptography & Hardening (GDPR Art. 9 / OWASP)
+cryptography==44.0.2
+flask-talisman==1.1.0
+nh3==0.2.21
+pyotp==2.9.0
+email_validator==2.2.0
+
+# Clinical Document Generation & Ultrasound PDF Ingestion
+reportlab==4.4.3
+pdfplumber==0.11.7
+
+# Background Sandbox Auto-Reset & WSGI Server
+APScheduler==3.11.0
+gunicorn==23.0.0
+python-dotenv==1.1.1
+pytz==2025.2
+
+# Automated Testing
+pytest==8.3.5
