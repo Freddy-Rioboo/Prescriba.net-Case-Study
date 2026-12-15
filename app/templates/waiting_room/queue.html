@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Prescriba · {{ 'Waiting Room' if sandbox_lang == 'en' else 'Sala de Espera' }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h3 class="fw-bold mb-0" style="color:#144B5C;">{{ 'Virtual Waiting Room & Specialty Prefill' if sandbox_lang == 'en' else 'Sala de Espera Virtual y Prefill por Especialidad' }}</h3>
+    <p class="small text-muted mb-0">Specialty Context: <strong>{{ spec_code }}</strong></p>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card prescriba-card shadow-sm">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Paciente</th>
+              <th>Tipo de Consulta</th>
+              <th>Triaje (Cifrado)</th>
+              <th>Estado</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for e in entries %}
+            <tr>
+              <td class="fw-semibold">{{ e.patient.full_name }}</td>
+              <td><span class="badge brand-badge">{{ e.consultation_type }}</span></td>
+              <td class="small">{{ e.triage_notes or '—' }}</td>
+              <td><span class="badge bg-{{ 'warning text-dark' if e.status == 'waiting' else 'success' }}">{{ e.status }}</span></td>
+              <td>
+                <form method="post" action="{{ url_for('waiting_room.attend_entry', entry_id=e.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+                  <button type="submit" class="btn btn-sm btn-primary">Atender →</button>
+                </form>
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-center text-muted py-4">Cola de espera vacía.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card prescriba-card shadow-sm p-3">
+      <h6 class="fw-bold mb-3" style="color:#144B5C;">Registrar Llegada</h6>
+      <form method="post" action="{{ url_for('waiting_room.add_entry') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+        <div class="mb-2">
+          <label class="form-label small fw-semibold">Paciente</label>
+          <select name="patient_id" class="form-select form-select-sm" required>
+            {% for p in patients %}
+            <option value="{{ p.id }}">{{ p.full_name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-2">
+          <label class="form-label small fw-semibold">Tipo de Consulta</label>
+          <select name="consultation_type" class="form-select form-select-sm" required>
+            {% for ct in consultation_types %}
+            <option value="{{ ct.key }}">{{ ct.label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Notas de Triaje</label>
+          <textarea name="triage_notes" rows="2" class="form-control form-control-sm" placeholder="Motivo breve / signos vitales..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-sm btn-primary w-100">Añadir a Cola</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

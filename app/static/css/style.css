@@ -1,0 +1,602 @@
+
+/*   This file contains styles for displaying flash messages in a web application */
+/*   Styles for flash messages */
+.flash-container {
+  margin: 20px;
+}
+
+.flash-message {
+  padding: 10px 15px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  font-weight: bold;
+  color: #242222;
+  background-color: #A7C7E7;
+}
+
+.flash-message.success {
+  background-color: #28a745;
+  color: white;
+}
+
+.flash-message.error {
+  background-color: #dc3545;
+  color: white;
+}
+
+.flash-message.info {
+  background-color: #17a2b8;
+  color: white;
+}
+
+.flash-message.warning {
+  background-color: #ffc107;
+  color: #222121;
+}
+
+.flash-message.preview-warning-lg {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+  padding: 18px 24px;
+  text-align: center;
+}
+
+.flash-message.consultation-saved-lg {
+  font-size: 2em;
+  font-weight: 800;
+  line-height: 1.15;
+  padding: 18px 24px;
+  text-align: center;
+}
+
+.flash-message.pedi-consultation-saved-md {
+  font-size: 1.5em;
+  font-weight: 800;
+  line-height: 1.2;
+  padding: 16px 20px;
+  text-align: center;
+}
+
+/*    End of Styles for flash messages */
+
+
+/*    Style for buttons add and remove siblings_form*/
+
+
+.add-button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.add-button:hover {
+    background-color: #287bb3;
+}
+
+.danger-button {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.danger-button:hover { 
+  background-color: #c0392b;
+}
+
+
+/*:::::::::::::  DASHBOARD :::::::::::::::*/
+.card-img{
+  width: 130px;
+  height: auto;
+  margin-bottom: 20px;
+}
+
+.card-body {
+  padding: 2%;
+  border: 1px solid #eee;
+  border-radius: 0.25rem;
+  margin: 0.5rem;
+  box-sizing: content-box;
+}
+
+.card {
+  border: none;
+}
+
+.card-body:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.1s ease-in-out;
+}
+
+/*:::::::::: buttons colors:::::::::::*/
+
+.btn-deepblue {
+  background-color:#1E5F74 ;
+  border-color:#242222;
+  color: white;
+}
+
+.btn-softyellow {
+  background-color: #FFF3B0;
+  border-color:  #242222;
+}
+
+/*:::::::::: PRINT BUTTONS :::::::::::*/
+.btn-group-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.btn-group-vertical .btn {
+  margin-bottom: 2px;
+}
+
+.btn-outline-primary {
+  border-color: #007bff;
+  color: #007bff;
+}
+
+.btn-outline-primary:hover {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-outline-info {
+  border-color: #17a2b8;
+  color: #17a2b8;
+  }
+
+.btn-outline-info:hover {
+  background-color: #17a2b8;
+  color: white;
+  }
+
+.print-section {
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid #dee2e6;
+  border-radius: 5px;
+  background-color: #f8f9fa;
+  }
+
+.btn-bluegray {
+  background-color: #DDE7EB;
+  border-color:  #242222;
+  }
+
+.btn-green {
+  background-color: #5FB49C;
+  border-color:  #242222;  
+  }
+
+.btn-grey {
+  background-color: #B0BEC5;
+  border-color:  #242222;
+  }
+
+.dash-btn:hover {
+  background-color: #1E5F74;
+  color: white;
+  }
+
+/*:::::::::::end of buttons:::::::::*/
+
+/*:::::::::::::    WebPAGE ::::::::::::::::*/
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f9f9f9;
+  color: #1E5F74;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  }
+
+header {
+  background-color: #5FB49C;
+  color: white;
+  padding: 1rem;
+  }
+
+  .margin-0 {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+nav ul {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  }
+
+.hero {
+  display: flex;
+  align-items: center;
+  padding: 2rem;
+  background-color: #e6f2f0;
+  }
+
+.hero-img {
+  width: 40%;
+  border-radius: 10px;
+  }
+
+.hero-text {
+  width: 60%;
+  padding-left: 2rem;
+  }
+
+.info-block, .features, .contact-form {
+  padding: 2rem;
+  background-color: white;
+  margin: 1rem 0;
+  border-radius: 8px;
+  }
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        
+.hero-image {
+  background-image:  url('/static/img/main-img-2.png'); /*linear-gradient(rgba(0, 119, 182, 0.2), rgba(0, 119, 182, 0.2)),*/
+  background-size: cover;
+  background-position: center;
+}
+
+.min-h-screen {  /* reduces the hero img height*/
+    min-height: 60vh !important; 
+}
+        
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+        
+.nav-link:hover {
+    color: #144B5C;
+}
+        
+.nav-link.active {
+    color: #52B788;
+    font-weight: 600;
+}
+        
+.pricing-card:hover {
+    transform: scale(1.03);
+}
+        
+.calculator-container {
+    background: linear-gradient(to bottom right, #90E0EF, #FFFFFF);
+}
+
+/* Ajuste de labels en calculadora pediátrica: labels arriba, sin superposición */
+.calculator-container .input-group { position: relative; display:flex; flex-direction:column; gap:4px; }
+.calculator-container .input-group label { 
+  position: static; 
+  font-size: .72rem; 
+  font-weight:600; 
+  letter-spacing:.3px; 
+  padding:0; 
+  margin:0 0 2px 2px; 
+  background:transparent; 
+  color:#0d3b66; 
+}
+.calculator-container .input-group input { padding-top:8px; }
+/* Remueve estilos previos de pseudo-floating (si existían) */
+.calculator-container .input-group label::after, 
+.calculator-container .input-group label::before { content:none !important; }
+        
+.dose-calculator {
+    background: linear-gradient(to bottom right, #CAF0F8, #FFFFFF);
+}
+
+.span-contacto {
+  color: #144B5C;
+}
+
+.white-txt {
+  color: white;
+}
+
+
+/*:::::    Legal :::::::::*/
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f9f9f9;
+  color: #1E5F74;
+  padding: 2rem;
+  line-height: 1.6;
+  }
+
+h1, h2 {
+  color: #144B5C;
+  }
+
+section {
+  margin-bottom: 2rem;
+    }
+
+ul {
+  margin-left: 1rem;
+  }
+
+.logo {
+  width: 8%;
+  height: auto;
+}
+
+
+/* Styles for the vertical navbar in Full Historical Records inside of Historial when is logged in*/
+        .sidenav {
+            height: 100%;
+            width: 200px;
+            position: fixed;
+            z-index: 1;
+            top: 0;
+            left: 0;
+            background-color: #f1f1f1;
+            overflow-x: hidden;
+            padding-top: 20px;
+        }
+
+        .sidenav a {
+            padding: 6px 8px 6px 16px;
+            text-decoration: none;
+            font-size: 16px;
+            color: #818181;
+            display: block;
+        }
+
+        .sidenav a:hover {
+            color: #007bff;
+        }
+
+        .main {
+            margin-left: 220px; /* Same as the width of the sidenav plus some margin */
+            font-size: 16px; /* Increased text to enable scrolling */
+            padding: 0px 10px;
+        }
+
+        /* Style each consultation section */
+        .consultation-section {
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            background-color: #f9f9f9;
+        }
+
+/*  :::::::::::::  EMAILS    ::::::::::::::::::        */
+.email-container { 
+  max-width: 400px; margin: auto; 
+  background: #f9f9f9; 
+  padding: 24px; 
+  border-radius: 8px; 
+}
+
+.logo { 
+  display: block; 
+  margin: 0 auto 16px auto; 
+  width: 100px; 
+}
+.reset-link { 
+  display: block; 
+  margin: 16px auto; 
+  padding: 10px 20px; 
+  background: #1a7bb7; 
+  color: #fff; 
+  border-radius: 6px; 
+  text-align: center; 
+  text-decoration: none; 
+}
+.form-group { 
+  margin-bottom: 16px; 
+}
+
+
+
+/*::::::::::::::::: PATIENT's PORTAL SECTIONS:::::::::::::::::*/
+
+.section {
+  padding: 2rem;
+  background-color: rgb(255, 239, 182);
+  margin: 1rem 0;
+  border-radius: 8px;
+}
+
+.patient-portal-img {
+  width: 68% !important;
+  height: auto;
+  border-radius: 10px;
+}
+
+.patient-icon {
+  background-color: #FFEE58;
+  color: #1E5F74;
+}
+
+.img-index{
+  width: 50% !important;
+  height: auto;
+  border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+  .img-center {
+    margin: 0 auto !important;
+  }
+}
+
+
+
+/*:::::::::::::: Preloarder:::::::::::::::*/
+
+.app-preloader { position: fixed; inset: 0; background: rgba(255,255,255,0.92); display: none; align-items: center; justify-content: center; z-index: 9999; }
+    .app-preloader.show { display: flex; }
+    .preloader-content { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .preloader-text { color: #144B5C; font-weight: 600; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    .loader { width: 50px; aspect-ratio: 1; display: grid; border: 4px solid #0000; border-radius: 50%; border-right-color: #0077B6; animation: l15 1s infinite linear; }
+      .loader::before, .loader::after { content: ""; grid-area: 1/1; margin: 2px; border: inherit; border-radius: 50%; animation: l15 2s infinite; }
+      .loader::after { margin: 8px; animation-duration: 3s; }
+    @keyframes l15 { 100% { transform: rotate(1turn) } }
+    @media (prefers-reduced-motion: reduce) { .loader { animation: none !important; } }
+
+
+
+/*::::::::::::: Pediatric CCalculator on index.html  ::::::::::*/
+
+ @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap');
+            .pcalc { font-family: 'Nunito', sans-serif; }
+            .pcalc .calculator-container { box-shadow: 0 10px 30px rgba(0,0,0,0.08); border-radius: 16px; overflow: hidden; transition: all .3s ease; }
+            .pcalc .input-group { position: relative; margin-bottom: 16px; display:flex; flex-direction:column; }
+            .pcalc .input-group label { position: static; background: transparent; padding:0 0 4px 2px; font-size: .75rem; color: #1D3557; font-weight:600; line-height:1.1; }
+            .pcalc .input-group input { width: 100%; padding: 12px 12px; border: 2px solid #A8DADC; border-radius: 10px; background-color: #F8F9FA; font-size: .95rem; transition: border-color .3s; }
+            .pcalc .input-group select { width: auto; min-width: 96px; padding: 12px 12px; border: 2px solid #A8DADC; border-radius: 10px; background-color: #F8F9FA; font-size: .95rem; transition: border-color .3s; }
+            .pcalc .input-group input:focus, .pcalc .input-group select:focus { outline: none; border-color: #457B9D; box-shadow: 0 0 0 3px rgba(69,123,157,.2); }
+            .pcalc .calculate-btn { background: linear-gradient(135deg,#457B9D 0%, #1D3557 100%); color:#fff; font-weight:700; padding:12px; border-radius:10px; border:none; cursor:pointer; transition: all .3s ease; box-shadow: 0 4px 15px rgba(29,53,87,.2); width:100%; }
+            .pcalc .calculate-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(29,53,87,.3); }
+            .pcalc .calculate-btn:active { transform: translateY(0); }
+            .pcalc .result-card { background: linear-gradient(135deg,#F8F9FA 0%, #FFFFFF 100%); border-radius: 12px; padding: 16px; margin-top: 20px; border-left: 4px solid #FFD166; box-shadow: 0 5px 15px rgba(0,0,0,.05); }
+            .pcalc .result-highlight { background: linear-gradient(135deg,#FFD166 0%, #E9C46A 100%); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent; font-weight:700; }
+            .pcalc .text-soft-blue { color:#457B9D; }
+            .pcalc .text-pastel-yellow { color:#FFD166; }
+            @media (max-width: 640px) { .pcalc .calculator-container { border-radius: 12px; } .pcalc .input-group { margin-bottom: 12px; } .pcalc .input-group input { padding: 10px; } }
+
+
+/*::::::::::::: End of Pediatric CCalculator on index.html  ::::::::::*/
+
+
+/*::::::::: Payments PAGE ::::::::::*/
+
+h2.section-title {
+  color: #144B5C;
+  font-weight: 600;
+  font-size: 2em;
+  margin-bottom: 1rem;
+}
+.centered {
+  text-align: center;
+  margin: 0 auto;
+  justify-content: center;
+}
+
+/*----- INVOICE SECTION -----*/
+
+h3.section-title {
+  color: #144B5C;
+  font-weight: 400;
+  font-size: 1.5em;
+  margin-bottom: 1rem;
+}
+
+.money-amount {
+  font-size: 1.5em;
+  font-weight: 600;
+  color: #287bb3;
+}
+
+.card-service {
+  
+  padding:16px; 
+  margin-bottom:16px; 
+  box-shadow:1px 2px 8px rgba(0,0,0,0.06)
+}
+
+/* ===== Payments: Selection screen (payment_type.html) ===== */
+.payments-select {
+  background: linear-gradient(180deg, #F7FBFF 0%, #FFFFFF 40%);
+}
+.payments-select .sheet {
+  max-width: 880px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(20, 75, 92, 0.08);
+  padding: 24px 20px;
+}
+.ps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 768px) {
+  .ps-grid { grid-template-columns: 1fr; }
+}
+.ps-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 18px 16px;
+  border: 1px solid rgba(20,75,92,.08);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.ps-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+  border-color: rgba(0,119,182,.25);
+}
+.ps-card--affiliation { border-left: 4px solid #5FB49C; }
+.ps-card--subscription { border-left: 4px solid #0077B6; }
+.ps-card h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: #144B5C;
+  font-weight: 600;
+}
+.ps-card p { color:#3c5b64; margin: 0 0 12px 0; }
+.ps-actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.ps-form-inline { display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap; }
+.ps-form-inline .form-group { display:flex; flex-direction:column; gap:6px; margin:0; }
+.ps-form-inline label { font-size:.85rem; color:#144B5C; font-weight:600; }
+.ps-form-inline .form-control { min-width: 220px; padding: 10px 12px; border:1.5px solid #A8DADC; border-radius:10px; background:#F8F9FA; }
+.ps-form-inline .form-control:focus { outline:none; border-color:#457B9D; box-shadow: 0 0 0 3px rgba(69,123,157,.18); }
+.ps-muted { color:#6c8790; font-size:.9rem; }
+
+/* Buttons (fallback, in case Bootstrap isn’t present) */
+.btn { display:inline-block; padding:10px 16px; border-radius:10px; text-decoration:none; border:none; cursor:pointer; font-weight:600; }
+.btn-primary { background:#0077B6; color:#fff; }
+.btn-primary:hover { background:#00669A; }
+.btn-success { background:#5FB49C; color:#fff; }
+.btn-success:hover { background:#4aa08a; }
+
+/* ===== Payments: Main page (payments.html) ===== */
+.payments-page { background: linear-gradient(180deg, #F7FBFF 0%, #FFFFFF 50%); }
+.payments-page .sheet { max-width: 980px; margin: 0 auto; background:#fff; border-radius:16px; box-shadow: 0 10px 30px rgba(20,75,92,.08); padding: 24px 20px; }
+.top-actions { margin-top: 8px; }
+.pm-card { background:#fff; border:1px solid rgba(20,75,92,.08); border-radius:12px; padding:16px; box-shadow: 0 6px 18px rgba(0,0,0,.05); }
+.helper-text { color:#6c8790; font-size:.9rem; max-width:720px; margin: 0 auto 12px; }
+.invoice-grid { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:16px; }
+@media (max-width: 768px) { .invoice-grid { grid-template-columns:1fr; } }
+.pp-block { display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center; }
+.pp-form { display:inline-grid; justify-items:center; align-content:start; gap:.5rem; }
+.toggle-actions { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+.btn-outline-secondary { border: 2px solid #A8DADC; color:#144B5C; background:transparent; border-radius:10px; padding:10px 16px; font-weight:600; }
+.btn-outline-secondary:hover { background:#E9F5F9; }
+.toggle-content { display:none; margin-top:16px; }
+.info-card { border:1px solid rgba(20,75,92,.08); border-radius:10px; padding:14px; box-shadow:0 2px 8px rgba(0,0,0,.05); background:#fff; }
+.money-amount { font-size:1.6em; font-weight:700; color:#287bb3; margin:.25rem 0 .5rem; }
+.money-style { font-size:1.1em; color:#3c5b64; }
+.small-anouncement { font-size:.85rem; color:#144B5C; }
+
+/* Modal */
+#report-modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index: 9999; }
+#report-modal .modal-content { background:#fff; max-width:560px; width:92%; margin:60px auto; padding:20px; border-radius:12px; position:relative; box-shadow: 0 15px 40px rgba(0,0,0,.18); }
+#report-modal .close-btn { position:absolute; top:10px; right:10px; border:none; background:transparent; font-size:18px; cursor:pointer; color:#5b6c72; }
+.actions-row { margin-top:12px; display:flex; gap:8px; }
+.form-hint { font-size:.8rem; color:#666; }
+
+
+/*/:::::::::::: Landing Page :::::::::::::::*/
+
+img.photo {
+  width: 90% !important;
+  height: auto !important;
+  border-radius: 10px;
+  box-shadow: 1px 1px 8px rgba(0,0,0,0.1);
+}

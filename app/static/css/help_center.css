@@ -1,0 +1,19 @@
+.help-center-fab { position: fixed; right: 18px; bottom: 18px; z-index: 1050; }
+.help-center-fab .btn {
+	display:flex; align-items:center; gap:6px; border-radius:999px;
+	box-shadow:0 8px 22px rgba(0,0,0,.15);
+	font-size: 13px; padding: 6px 10px;
+}
+.help-center-panel {
+	position: fixed; right: 18px; bottom: 64px; width: 260px;
+	background:#fff; border:1px solid #e5e7eb; border-radius:12px;
+	box-shadow:0 14px 32px rgba(0,0,0,.2); z-index:1050; display:none;
+	transform-origin: bottom right; transform: translateY(6px) scale(.98);
+	opacity: 0; transition: opacity .18s ease, transform .18s ease;
+}
+.help-center-panel.show { display:block; opacity:1; transform: translateY(0) scale(1); }
+.help-center-panel header { padding:8px 10px; border-bottom:1px solid #e5e7eb; display:flex; align-items:center; gap:8px; }
+.help-center-panel ul { list-style:none; padding:6px 0; margin:0; }
+.help-center-panel li { padding:6px 10px; }
+.help-center-panel li a { text-decoration:none; color:#144B5C; display:block; font-size: 13px; }
+.help-center-panel li a:hover { text-decoration:underline; }

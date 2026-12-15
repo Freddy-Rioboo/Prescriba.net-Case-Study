@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Prescriba · Sandbox Mail Outbox{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h3 class="fw-bold mb-1" style="color:#144B5C;">Simulated Email Outbox (MailPort Sandbox Adapter)</h3>
+    <p class="text-muted small mb-0">
+      {{ 'Zero real SMTP calls: outgoing patient portal tokens appear here so recruiters can test end-to-end flows immediately.' if sandbox_lang == 'en' else 'Cero envíos SMTP reales: los tokens del Portal del Paciente aparecen aquí para probar el flujo completo en vivo.' }}
+    </p>
+  </div>
+  <a href="{{ url_for('patient_portal.portal_login') }}" class="btn btn-sm btn-primary">Abrir Portal del Paciente</a>
+</div>
+
+<div class="row g-3">
+  {% for msg in messages %}
+  <div class="col-12">
+    <div class="card prescriba-card shadow-sm p-3">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <span class="badge brand-badge mb-1">To: {{ msg.recipient }}</span>
+          <h6 class="fw-bold mb-1">{{ msg.subject }}</h6>
+          <p class="small text-muted mb-2">{{ msg.body_text }}</p>
+          {% if msg.token_preview %}
+          <div class="p-2 bg-light border rounded small">
+            <code>{{ msg.token_preview }}</code>
+          </div>
+          {% endif %}
+        </div>
+        {% if msg.action_url %}
+        <a href="{{ msg.action_url }}" class="btn btn-sm btn-outline-primary">Probar en Portal</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="col-12">
+    <div class="alert alert-info">Aún no hay correos simulados. Genera un token desde Pacientes para verlo aquí.</div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

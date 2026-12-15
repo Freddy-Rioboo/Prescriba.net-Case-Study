@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="{{ sandbox_lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token_value }}">
+  {% if sandbox_mode %}
+  <meta name="robots" content="noindex, nofollow">
+  {% endif %}
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.png') }}" type="image/png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}">
+  {% block customcss %}{% endblock %}
+  <title>{% block title %}Prescriba · Clinical Platform Case Study{% endblock %}</title>
+  <style>
+    .sandbox-topbar {
+      background: #0b2c38;
+      color: #e0f4fa;
+      font-size: 0.78rem;
+      padding: 6px 16px;
+      border-bottom: 1px solid rgba(144, 224, 239, 0.35);
+    }
+    .sandbox-topbar a, .sandbox-topbar button {
+      font-size: 0.76rem;
+    }
+    .navbar.prescriba-navbar {
+      background: linear-gradient(90deg, #0077B6, #144B5C) !important;
+      border-bottom: 3px solid #90E0EF !important;
+      padding: 0.6rem 1.25rem;
+    }
+    .navbar.prescriba-navbar .nav-link,
+    .navbar.prescriba-navbar .navbar-brand {
+      color: #ffffff !important;
+    }
+    .navbar.prescriba-navbar .nav-link:hover {
+      color: #90E0EF !important;
+    }
+    .avatar-initials {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #90E0EF;
+      color: #144B5C;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      border: 2px solid #ffffff;
+    }
+    .prescriba-card {
+      border: 1px solid #d9edf4;
+      border-radius: 14px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      background: #ffffff;
+    }
+    .prescriba-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 119, 182, 0.12);
+    }
+    .brand-badge {
+      background: #e6f6fb;
+      color: #0077B6;
+      border: 1px solid #90E0EF;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="bg-light">
+  {% if sandbox_mode %}
+  <div class="sandbox-topbar d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <div class="d-flex align-items-center gap-2">
+      <span class="badge bg-info text-dark">SANDBOX</span>
+      {% if sandbox_lang == 'en' %}
+        <span><strong>Public Portfolio Sandbox</strong> · 100% Synthetic Data (SQLite WAL + AES-256-GCM)</span>
+      {% else %}
+        <span><strong>Sandbox Público de Portafolio</strong> · Datos 100% Sintéticos (SQLite WAL + AES-256-GCM)</span>
+      {% endif %}
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <a href="{{ url_for('core.view_outbox') }}" class="btn btn-sm btn-outline-info py-0 px-2 text-white">
+        Outbox <span class="badge bg-warning text-dark">{{ outbox_count }}</span>
+      </a>
+      <a href="{{ url_for('patient_portal.portal_login') }}" class="btn btn-sm btn-outline-light py-0 px-2">
+        {{ 'Patient Portal' if sandbox_lang == 'en' else 'Portal Paciente' }}
+      </a>
+      <div class="btn-group btn-group-sm" role="group">
+        <a href="{{ url_for('core.toggle_language', lang_code='es') }}" class="btn btn-outline-light py-0 px-2 {% if sandbox_lang == 'es' %}active{% endif %}">ES</a>
+        <a href="{{ url_for('core.toggle_language', lang_code='en') }}" class="btn btn-outline-light py-0 px-2 {% if sandbox_lang == 'en' %}active{% endif %}">EN</a>
+      </div>
+      <form method="post" action="{{ url_for('core.reset_sandbox') }}" class="d-inline m-0">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+        <button type="submit" class="btn btn-sm btn-warning py-0 px-2 fw-semibold">
+          {{ 'Reset Demo' if sandbox_lang == 'en' else 'Restaurar Demo' }}
+        </button>
+      </form>
+    </div>
+  </div>
+  {% endif %}
+
+  <nav class="navbar navbar-expand-lg prescriba-navbar shadow-sm">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('core.dashboard') if current_user.is_authenticated else url_for('core.login') }}">
+        <img src="{{ url_for('static', filename='img/prescriba.png') }}" alt="Prescriba" width="125" height="auto">
+      </a>
+      {% if current_user.is_authenticated %}
+      <div class="d-flex align-items-center gap-3 flex-wrap">
+        <a class="nav-link px-2" href="{{ url_for('core.dashboard') }}">Dashboard</a>
+        <a class="nav-link px-2" href="{{ url_for('core.patients_list') }}">{{ 'Patients' if sandbox_lang == 'en' else 'Pacientes' }}</a>
+        <a class="nav-link px-2" href="{{ url_for('waiting_room.queue') }}">{{ 'Waiting Room' if sandbox_lang == 'en' else 'Sala de Espera' }}</a>
+        <div class="d-flex align-items-center gap-2 text-white">
+          <span class="avatar-initials">{{ current_user.initials }}</span>
+          <div class="lh-sm d-none d-md-block">
+            <div class="fw-semibold" style="font-size:0.88rem;">{{ current_user.display_title }}</div>
+            <div style="font-size:0.74rem;color:#90E0EF;">{{ current_user.specialty if current_user.rol.value != 'assistant' else 'Asistente Clínico' }}</div>
+          </div>
+        </div>
+        <form method="post" action="{{ url_for('core.logout') }}" class="m-0">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+          <button type="submit" class="btn btn-sm btn-outline-light">
+            {{ 'Sign out' if sandbox_lang == 'en' else 'Salir' }}
+          </button>
+        </form>
+      </div>
+      {% endif %}
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show shadow-sm" role="alert">
+            {{ msg }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

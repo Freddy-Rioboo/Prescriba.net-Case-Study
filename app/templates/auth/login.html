@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}Prescriba · {{ 'Demo Sign In' if sandbox_lang == 'en' else 'Acceso Demo' }}{% endblock %}
+{% block customcss %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="row g-4 align-items-stretch justify-content-center py-3">
+  <div class="col-lg-5">
+    <div class="card prescriba-card shadow-sm h-100">
+      <div class="card-body p-4">
+        <div class="text-center mb-3">
+          <img src="{{ url_for('static', filename='img/prescriba.png') }}" alt="Prescriba" width="160" class="mb-2" style="background:#144B5C;padding:8px 14px;border-radius:10px;">
+          <h4 class="fw-bold text-dark mt-2 mb-1">
+            {{ 'Clinical Platform Access' if sandbox_lang == 'en' else 'Acceso a Plataforma Clínica' }}
+          </h4>
+          <p class="text-muted small mb-0">
+            {{ 'Multi-specialty EHR · AES-256-GCM · Local SQLite Sandbox' if sandbox_lang == 'en' else 'Historia Clínica Multi-Especialidad · AES-256-GCM · Sandbox SQLite' }}
+          </p>
+        </div>
+
+        <form method="post" action="{{ url_for('core.login') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+          <div class="mb-3">
+            <label class="form-label fw-semibold small">{{ 'Email or Username' if sandbox_lang == 'en' else 'Correo o Usuario' }}</label>
+            <input type="text" name="identifier" class="form-control" value="dra.martin@demo.prescriba.net" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold small">{{ 'Password' if sandbox_lang == 'en' else 'Contraseña' }}</label>
+            <input type="password" name="password" class="form-control" value="PrescribaDemo2026!" required>
+          </div>
+          <button type="submit" class="btn w-100 text-white fw-semibold" style="background:linear-gradient(90deg,#0077B6,#144B5C);">
+            {{ 'Sign In' if sandbox_lang == 'en' else 'Iniciar Sesión' }}
+          </button>
+        </form>
+
+        <hr class="my-4">
+        <div class="small text-muted">
+          <strong>{{ 'Default Demo Credentials:' if sandbox_lang == 'en' else 'Credenciales Demo:' }}</strong><br>
+          <code>PrescribaDemo2026!</code> {{ 'for all synthetic clinical profiles.' if sandbox_lang == 'en' else 'para todos los perfiles sintéticos.' }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card prescriba-card shadow-sm h-100">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <div>
+            <span class="badge brand-badge mb-1">RECRUITER & TECH LEAD QUICK ACCESS</span>
+            <h5 class="fw-bold mb-0">
+              {{ '1-Click Specialty Sandbox Login' if sandbox_lang == 'en' else 'Acceso Instantáneo por Especialidad (1 Clic)' }}
+            </h5>
+          </div>
+        </div>
+        <p class="text-muted small mb-3">
+          {{ 'Each role enforces strict RBAC specialty isolation, AES-256-GCM field encryption, and multitenant patient ownership.' if sandbox_lang == 'en' else 'Cada perfil aplica aislamiento RBAC por especialidad, cifrado AES-256-GCM en reposo y aislamiento multitenant por médico.' }}
+        </p>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100 d-flex flex-column justify-content-between bg-white">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <strong class="text-primary">Pediatría / Pediatrics</strong>
+                  <span class="badge bg-info text-dark">WHO LMS</span>
+                </div>
+                <p class="small text-muted mb-2">Dra. Elena Martín · Neonatos en días, prematuros AAP, curvas OMS y calculadora Dose Ceiling.</p>
+              </div>
+              <form method="post" action="{{ url_for('core.demo_quick_login', role_key='pediatrics') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+                <button type="submit" class="btn btn-sm btn-primary w-100">{{ 'Enter as Pediatrician' if sandbox_lang == 'en' else 'Entrar como Pediatra' }}</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100 d-flex flex-column justify-content-between bg-white">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <strong class="text-primary">Optometría / Optometry</strong>
+                  <span class="badge bg-success">AES-GCM</span>
+                </div>
+                <p class="small text-muted mb-2">Dr. Carlos Mendoza · Refracción 0.25D, alertas PIO/glaucoma, transposición, órdenes de taller y PDF receta privada.</p>
+              </div>
+              <form method="post" action="{{ url_for('core.demo_quick_login', role_key='optometry') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+                <button type="submit" class="btn btn-sm btn-primary w-100">{{ 'Enter as Optometrist' if sandbox_lang == 'en' else 'Entrar como Optometrista' }}</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100 d-flex flex-column justify-content-between bg-white">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <strong class="text-primary">Perinatología / Perinatology</strong>
+                  <span class="badge bg-secondary">PDF Parser</span>
+                </div>
+                <p class="small text-muted mb-2">Dra. Sofía Vega · Biometría T1-T3, interpolación 24+6, tablas monótonas citadas y prueba en vivo de extracción PDF.</p>
+              </div>
+              <form method="post" action="{{ url_for('core.demo_quick_login', role_key='perinatology') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+                <button type="submit" class="btn btn-sm btn-primary w-100">{{ 'Enter as Perinatologist' if sandbox_lang == 'en' else 'Entrar como Perinatóloga' }}</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100 d-flex flex-column justify-content-between bg-white">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <strong class="text-dark">Asistente & Portal Paciente</strong>
+                  <span class="badge bg-warning text-dark">RBAC</span>
+                </div>
+                <p class="small text-muted mb-2">Vista restringida para Sala de Espera (datos redactados) + acceso al Portal del Paciente con token SHA-256.</p>
+              </div>
+              <div class="d-flex gap-2">
+                <form method="post" action="{{ url_for('core.demo_quick_login', role_key='assistant') }}" class="flex-fill">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+                  <button type="submit" class="btn btn-sm btn-outline-dark w-100">{{ 'Assistant' if sandbox_lang == 'en' else 'Asistente' }}</button>
+                </form>
+                <a href="{{ url_for('patient_portal.portal_login') }}" class="btn btn-sm btn-outline-info flex-fill">
+                  {{ 'Patient Portal' if sandbox_lang == 'en' else 'Portal Paciente' }}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

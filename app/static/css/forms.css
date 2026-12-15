@@ -1,0 +1,1171 @@
+/*:::::::::::--- SECTION: FORMS --- */
+body {
+    background-color: #f4f6f8;
+    font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+    color: #222;
+}
+
+
+.section {
+    width: 70%;
+    margin: 4% auto;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    padding: 2.5rem 2rem;
+}
+
+@media (max-width: 1365px) {
+    section.section {
+        width: 95%;
+    }
+}
+
+.probation-form-card {
+    background-color: #fff;
+    border-radius: 12px;
+    border: 1px solid #e6e8ec;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+    padding: 2.5rem 2rem;
+}
+
+.probation-form-wrapper {
+    max-width: 720px;
+    margin: 3rem auto;
+    width: 90%;
+}
+
+
+
+
+.flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Patient APGAR display helpers */
+.apgar-column{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:6px;
+}
+
+
+
+
+h5 {
+    color: rgb(73, 73, 73);
+}
+
+.form {
+    margin: 0 auto;
+    padding: 4% 8% 0 8%;
+}
+
+.form-title {
+    margin-top: 2%;
+}
+
+.align-left {
+    text-align: left;
+    margin: 4% 0 4% 0;
+}
+
+
+label {
+    max-width: 250px;
+    margin: 0 5px 0 10px;
+    text-align: left;
+    font-weight: 500;
+    color: #374151;
+}
+
+
+.form-control, input[type="text"], input[type="email"], input[type="number"], input[type="file"], select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin: 8px 0;
+    box-sizing: border-box;
+    border: 1px solid #cfd8dc;
+    border-radius: 6px;
+    background: #f9fafb;
+    font-size: 1rem;
+    transition: border 0.2s;
+}
+
+input[type="text"]:focus, input[type="email"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+    border: 1.5px solid #1a237e;
+    outline: none;
+    background: #fff;
+}
+
+
+.width-15 { width: 15% !important; }
+.width-25 { width: 25% !important; }
+.width-33 { width: 33% !important; }
+.width-50 { width: 50% !important; }
+.width-75 { width: 75% !important; }
+.width-100 { width: 100% !important; }
+
+
+.space-between {
+    justify-content: space-between;
+    margin: 3% 0 1% 0;
+}
+
+
+div.block {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 3% 0 1% 0;
+}
+
+
+.border-area {
+    border: 1px solid #e0e0e0;
+    padding: 20px;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+
+ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+
+.centered {
+    margin: 0 auto;
+}
+
+
+.new-consultation-button:hover {
+    color: #ffffff !important;
+}
+
+/* Barra de progreso afiliación */
+.progress-bar {
+    width: 100%;
+    background: #e3e7ef;
+    border-radius: 999px;
+    height: 10px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+.progress-bar-inner {
+    background: linear-gradient(90deg, #1a237e 60%, #3949ab 100%);
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.4s;
+}
+
+/* Botones principales */
+.bg-primary {
+    background: #1a237e !important;
+}
+.text-primary {
+    color: #1a237e !important;
+}
+.btn-primary, .bg-primary.text-white {
+    background: #1a237e;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 2px 8px rgba(26,35,126,0.07);
+    transition: background 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover, .bg-primary.text-white:hover {
+    background: #3949ab;
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(26,35,126,0.13);
+}
+
+/* Tablas de planes */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background: #fff;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+th, td {
+    padding: 0.75rem 0.5rem;
+    text-align: center;
+}
+th {
+    background: #e3e7ef;
+    color: #1a237e;
+    font-weight: 600;
+    border-bottom: 1px solid #cfd8dc;
+}
+tr:nth-child(even) {
+    background: #f6f8fa;
+}
+tr:hover {
+    background: #e8eaf6;
+}
+
+/* Testimonios */
+.testimonial {
+    background: #f8fafc;
+    border-left: 4px solid #1a237e;
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 4px rgba(26,35,126,0.04);
+}
+.testimonial blockquote {
+    font-style: italic;
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+.testimonial .author {
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+/* Mensajes de éxito y alertas */
+.bg-green-100 {
+    background: #e6f9ed !important;
+    border: 1px solid #b2e2c7 !important;
+    color: #256029 !important;
+}
+.border-green-300 {
+    border-color: #b2e2c7 !important;
+}
+
+/* Links */
+a.text-blue-600 {
+    color: #2563eb !important;
+    text-decoration: underline;
+    transition: color 0.2s;
+}
+a.text-blue-600:hover {
+    color: #1a237e !important;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .container, .section, .max-w-lg {
+        width: 98% !important;
+        padding: 1rem !important;
+    }
+    table, th, td {
+        font-size: 0.95rem;
+    }
+    .btn-primary, .bg-primary.text-white {
+        padding: 0.5rem 1rem;
+        font-size: 0.95rem;
+    }
+}
+
+
+/* Icons */
+.material-icons.md-18 { font-size: 18px; }
+.material-icons.md-24 { font-size: 24px; }
+.material-icons.md-36 { font-size: 36px; }
+.material-icons.md-48 { font-size: 48px; }
+
+
+
+
+
+/*:::::::::::::::: Inmunization Table on Consultation control styles:::::::*/
+
+#open-vaccine-popup-btn {position:fixed; top:50%; transform:translateY(-50%); right:0; background:#0077B6; color:#fff; border:none; padding:10px 12px; border-radius:8px 0 0 8px; cursor:pointer; z-index:1100; box-shadow:0 2px 6px rgba(0,0,0,.2);} 
+            #open-vaccine-popup-btn svg {width:28px; height:28px; fill:#fff;}
+            #vaccine-popup {position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:center; justify-content:center; z-index:1200; padding:20px;} 
+            #vaccine-popup.show {display:flex;} 
+            /* Forzar icono PNG blanco mediante filtros (sin editar archivo original) */
+            #open-vaccine-popup-btn img {filter: brightness(0) invert(1) contrast(1.05); display:block;}
+            .vaccine-popup-content {background:#fff; max-width:1000px; width:92%; max-height:90%; overflow:auto; border-radius:10px; padding:24px; box-shadow:0 4px 18px rgba(0,0,0,.3); animation:popIn .25s ease;} 
+            .vaccine-popup-close {position:absolute; top:8px; right:12px; background:transparent; border:none; font-size:2rem; line-height:1; cursor:pointer; color:#444;} 
+            .vaccine-table {width:100%; border-collapse:collapse; font-size:.85rem;} 
+            .vaccine-table th, .vaccine-table td {border:1px solid #ccc; padding:6px 4px; text-align:center; vertical-align:middle;} 
+            .vaccine-table th {background:#5e2f91; color:#fff; position:sticky; top:0; z-index:1;} 
+            .vaccine-table tbody tr:nth-child(odd){background:#f7f5fb;} 
+            .dose-cell.empty {background:#fafafa;} 
+            .dose-cell.booster {background:#eef7ff;} 
+            .vaccine-table-wrapper {overflow:auto;} 
+            @keyframes popIn {from {transform:scale(.92); opacity:0;} to {transform:scale(1); opacity:1;}}
+            @media (max-width:768px){ .vaccine-table th, .vaccine-table td {font-size:.65rem; padding:4px 2px;} #open-vaccine-popup-btn{top:auto; bottom:80px;} }
+            /* Labs popup button (green) - kept same look&feel as vaccine popup */
+            /* Positioned slightly above the vaccine button and add bottom margin to avoid overlap */
+            #open-lab-popup-btn {position:fixed; top:calc(50% - 6%); transform:translateY(-50%); right:0; background:#166534; color:#fff; border:none; padding:10px 12px; border-radius:8px 0 0 8px; cursor:pointer; z-index:1100; box-shadow:0 2px 6px rgba(0,0,0,.2); margin-bottom:2%;} 
+            #open-lab-popup-btn:hover {background:#14532d}
+            #lab-popup {position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:center; justify-content:center; z-index:1250; padding:20px;} 
+            #lab-popup.show {display:flex;} 
+            .lab-popup-content {background:#fff; max-width:1000px; width:92%; max-height:90%; overflow:auto; border-radius:10px; padding:20px; box-shadow:0 4px 18px rgba(0,0,0,.3); animation:popIn .25s ease; position:relative;} 
+            .lab-popup-close {position:absolute; top:8px; right:12px; background:transparent; border:none; font-size:2rem; line-height:1; cursor:pointer; color:#444;} 
+            .lab-popup-subtitle {font-size:.85rem; color:#6b7280; margin:2px 0 12px;} 
+            .lab-table-wrapper {overflow:auto;} 
+            .lab-table {width:100%; border-collapse:collapse; font-size:.85rem;} 
+            .lab-table th, .lab-table td {border:1px solid #d1d5db; padding:6px 8px; text-align:left; vertical-align:top;} 
+            .lab-table th {background:#166534; color:#fff; position:sticky; top:0; z-index:1;} 
+            .lab-table tbody tr:nth-child(odd){background:#f6fbf6;} 
+            @media (max-width:768px){ #open-lab-popup-btn{top:auto; bottom:36px;} }
+/*::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::*/
+
+            /*::::::::::::: Floating Pediatric Calculator Button (aligned under vaccine) :::::::::::*/
+            #open-calculator-btn {position:fixed; top:calc(50% + 52px); right:0; background:#D7A300; /* dark golden yellow */ border:none; padding:10px 12px; border-radius:8px 0 0 8px; cursor:pointer; z-index:1100; box-shadow:0 2px 6px rgba(0,0,0,.25);} 
+            #open-calculator-btn:hover {background:#BF8F00;}
+            #open-calculator-btn:active {background:#A97E00;}
+            #open-calculator-btn img {width:32px; height:32px; /* remove filter to show original icon colors */}
+            @media (max-width:768px){ #open-calculator-btn{top:auto; bottom:140px;} }
+
+            /*::::::::::::: Growth Charts Popup Trigger (below calculator) :::::::::::*/
+            #open-growth-popup-btn {position:fixed; top:calc(50% + 112px); right:0; background:#6A1B9A; /* purple */ color:#fff; border:none; padding:10px 12px; border-radius:8px 0 0 8px; cursor:pointer; z-index:1100; box-shadow:0 2px 6px rgba(0,0,0,.25);} 
+            #open-growth-popup-btn:hover {background:#5A1784;}
+            #open-growth-popup-btn:active {background:#4C146F;}
+            #open-growth-popup-btn img {width:32px; height:32px; filter: brightness(0) invert(1) contrast(1.05); display:block;}
+            @media (max-width:768px){ #open-growth-popup-btn{top:auto; bottom:96px;} }
+
+            /*::::::::::::: Calculator Popup Styles (match index.html aesthetic) :::::::::::*/
+            #calculator-popup.calc-overlay {position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:center; justify-content:center; z-index:1250; padding:20px;} 
+            #calculator-popup.show {display:flex; animation:calcFade .25s ease;} 
+            .calc-dialog {background:#ffffff; width:100%; max-width:600px; border-radius:16px; padding:24px 26px 30px; box-shadow:0 8px 28px -4px rgba(0,0,0,.35); position:relative; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; max-height:calc(100vh - 80px); overflow-y:auto; overflow-x:hidden;} 
+            .calc-heading {margin:0 0 12px; font-size:1.15rem; color:#0d3b66; display:flex; align-items:center; gap:6px; font-weight:700;} 
+            .calc-form {margin:0;} 
+            .calc-grid {display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); margin-bottom:12px;} 
+            .calc-grid label {font-size:.7rem; text-transform:uppercase; letter-spacing:.5px; font-weight:600; color:#1d3557; display:flex; flex-direction:column; gap:4px;} 
+            .calc-grid input {border:2px solid #a8dadc; border-radius:8px; padding:8px 10px; font-size:.85rem; background:#f8f9fa; transition:border-color .25s, box-shadow .25s;} 
+            .calc-grid input:focus {outline:none; border-color:#457b9d; box-shadow:0 0 0 3px rgba(69,123,157,.25);} 
+            .calc-run-btn {background:linear-gradient(135deg,#457B9D,#1D3557); color:#fff; border:none; padding:10px 16px; border-radius:10px; font-weight:600; width:100%; cursor:pointer; box-shadow:0 4px 14px rgba(29,53,87,.25);} 
+            .calc-run-btn:hover {transform:translateY(-2px); box-shadow:0 6px 18px rgba(29,53,87,.35);} 
+            .calc-run-btn:active {transform:translateY(0);} 
+            .calc-result {margin-top:14px; font-size:.9rem; line-height:1.4; background:#f1f5f9; padding:12px 14px; border-radius:10px; border-left:4px solid #ffd166;} 
+            .calc-note {margin-top:10px; font-size:.65rem; color:#607080;} 
+            .calc-close-btn {position:absolute; top:6px; right:10px; border:none; background:transparent; font-size:1.75rem; line-height:1; cursor:pointer; color:#555;} 
+            .calc-close-btn:hover {color:#000;} 
+            @keyframes calcFade {from {opacity:0; transform:scale(.95);} to {opacity:1; transform:scale(1);} }
+
+            /* Compact variant overrides */
+            .compact-calc {padding:14px 16px 22px !important; max-width:560px; width:100%; box-shadow:0 6px 18px rgba(0,0,0,.18); border:2px solid #0d3b66; display:flex; flex-direction:column; gap:10px;}
+            .compact-calc .title-line {display:flex; align-items:center; gap:6px; font-size:1rem; margin:0; font-weight:700; color:#0d3b66;}
+            .compact-calc .title-line .icon {width:18px; height:18px; color:#FFD166;}
+            .compact-calc .subtitle {margin:0 0 4px; font-size:.60rem; text-transform:uppercase; letter-spacing:.8px; font-weight:600; color:#1d3557; opacity:.9;}
+            .compact-calc .fields-grid {display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px 14px;} /* legacy not used now */
+            .compact-calc .fields-flex {display:flex; flex-wrap:wrap; gap:8px 14px;}
+            .compact-calc .fields-flex .fg {flex:1 1 calc(33.333% - 14px); max-width:calc(33.333% - 14px); min-width:240px;} 
+            .compact-calc .fields-flex .fg input,
+            .compact-calc .fields-flex .fg select { width:100%; }
+            @media (max-width:900px){ .compact-calc .fields-flex .fg {flex:1 1 calc(50% - 14px); max-width:calc(50% - 14px);} }
+            @media (max-width:560px){ .compact-calc .fields-flex .fg {flex:1 1 100%; max-width:100%;} }
+            .compact-calc .fg {font-size:0.9em; font-weight:600; letter-spacing:.5px; display:flex; flex-direction:column; gap:1px; color:#1d3557; margin:0;}
+            .compact-calc .fg input {padding:8px 8px; border:2px solid #a8dadc; border-radius:7px; background:#f8f9fa; font-size:.8rem; line-height:1.1;}
+            .compact-calc .fg input:focus {outline:none; border-color:#457b9d; box-shadow:0 0 0 2px rgba(69,123,157,.25);} 
+            .compact-calc .action-btn {margin-top:4px; padding:10px 12px; font-size:.8rem; border-radius:9px;}
+            .compact-calc .result-area {margin-top:4px; padding:6px 7px; font-size:.66rem; border-left:3px solid #FFD166;}
+            .compact-calc .result-area p {margin:2px 0 !important;}
+            .compact-calc .foot-note {font-size:.5rem !important; margin-top:6px !important;}
+            /* Darker yellow highlight for result amount (override gradient) */
+            .compact-calc .result-highlight {background:none !important; background-clip:initial !important; -webkit-background-clip:initial !important; -webkit-text-fill-color:#B07A00 !important; color:#B07A00 !important; font-weight:700;}
+            @media (max-width:540px){
+                .compact-calc {max-width:100%; padding:12px 12px 16px !important; border-radius:12px;}
+                .compact-calc .fields-grid {grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px 10px;} /* keep for fallback */
+                    .compact-calc .fg input {padding:8px 8px; font-size:.78rem;}
+                .compact-calc .action-btn {padding:9px 10px; font-size:.75rem;}
+                .compact-calc .result-area {font-size:.65rem;}
+            }
+
+            /* =====================================================================
+               Ginecobstetra / Perinatología (Figma port)
+               Scopeds overrides para NO afectar el resto de la app.
+               ===================================================================== */
+
+            .gb-perinatologia {
+                padding: 12px 0;
+                font-size: 14px;
+                --gb-bg: #f4f6f8;
+                --gb-surface: #ffffff;
+                --gb-surface-2: #f8fafc;
+                --gb-border: #e5e7eb;
+                --gb-border-strong: #cbd5e1;
+                --gb-text: #0f172a;
+                --gb-muted: #64748b;
+                /* Azul claro (en vez de verdes) usando paleta ya presente en el repo */
+                --gb-accent: #457b9d;
+                --gb-accent-2: #1d3557;
+                --gb-accent-soft: #a8dadc;
+                --gb-shadow: 0 10px 30px rgba(15, 23, 42, 0.10);
+                --gb-shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.08);
+            }
+
+            .gb-perinatologia-shell {
+                width: 100%;
+                margin: 0 auto;
+                padding: 0 14px;
+            }
+
+            /* Main sheet (similar to Optometría .section) */
+            .gb-perinatologia-shell {
+                background: var(--gb-surface);
+                border: 1px solid var(--gb-border);
+                border-radius: 16px;
+                box-shadow: var(--gb-shadow);
+                padding: 18px 18px 16px;
+            }
+
+            @media (max-width: 480px){
+                .gb-perinatologia-shell { padding: 14px 12px 12px; border-radius: 14px; }
+            }
+
+            body.gb-mode-modern .gb-perinatologia-shell { max-width: 1280px; }
+            body.gb-mode-traditional .gb-perinatologia-shell { max-width: 980px; }
+
+            .gb-peri-toolbar {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 12px;
+                margin-bottom: 12px;
+            }
+
+            .gb-peri-back {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                text-decoration: none;
+                color: var(--gb-text);
+                font-weight: 700;
+            }
+
+            .gb-peri-back:hover { color: var(--gb-accent-2); }
+
+            .gb-perinatologia .gb-t1-lookup-trigger {
+                background: transparent;
+                color: #198754;
+                border: 1px solid transparent;
+                border-radius: 8px;
+                font-weight: 700;
+                box-shadow: none;
+            }
+
+            .gb-perinatologia .gb-t1-lookup-trigger:hover,
+            .gb-perinatologia .gb-t1-lookup-trigger:focus {
+                background: transparent;
+                color: #146c43;
+                border-color: #198754;
+                box-shadow: none;
+            }
+
+            .gb-perinatologia .gb-t1-lookup-trigger .material-icons {
+                color: currentColor;
+            }
+
+            .gb-peri-titlewrap { text-align: center; margin-bottom: 14px; }
+            .gb-peri-title { margin: 0; font-weight: 900; color: var(--gb-text); font-size: 1.25rem; }
+            .gb-peri-sub { margin-top: 4px; color: var(--gb-muted); }
+
+            /* Switch */
+            .gb-peri-view-toggle {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                background: var(--gb-surface);
+                border: 1px solid var(--gb-border);
+                border-radius: 12px;
+                padding: 6px 8px;
+                box-shadow: var(--gb-shadow-sm);
+            }
+
+            .gb-peri-view-label {
+                font-weight: 700;
+                color: var(--gb-muted);
+                font-size: .82rem;
+            }
+
+            .gb-peri-switch { position: relative; display: inline-flex; align-items: center; }
+            .gb-peri-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+            .gb-peri-switch-track {
+                width: 38px;
+                height: 20px;
+                background: var(--gb-surface-2);
+                border: 1px solid var(--gb-border);
+                border-radius: 999px;
+                position: relative;
+                transition: background .18s, border-color .18s;
+            }
+
+            .gb-peri-switch-track::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 2px;
+                width: 16px;
+                height: 16px;
+                border-radius: 999px;
+                transform: translateY(-50%);
+                background: var(--gb-surface);
+                border: 1px solid var(--gb-border);
+                transition: left .18s;
+            }
+
+            body.gb-mode-modern .gb-peri-switch-track {
+                background: var(--gb-accent);
+                border-color: var(--gb-accent);
+            }
+            body.gb-mode-modern .gb-peri-switch-track::after { left: 19px; }
+
+            /* Show/Hide views */
+            .gb-peri-modern { display: none; }
+            .gb-peri-traditional { display: none; }
+            body.gb-mode-modern .gb-peri-modern { display: block; }
+            body.gb-mode-traditional .gb-peri-traditional { display: block; }
+
+            .gb-perinatologia .gb-hidden { display: none !important; }
+
+            .gb-peri-actions {
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin-top: 10px;
+            }
+            .gb-peri-actions .btn { margin: 0; }
+
+            /* ===== Figma primitives ===== */
+            .gb-perinatologia .fg-card {
+                background: var(--gb-surface);
+                border: 1px solid var(--gb-border);
+                border-radius: 14px;
+                box-shadow: var(--gb-shadow-sm);
+            }
+
+            .gb-perinatologia .fg-card.fg-pad { padding: 10px; }
+            .gb-perinatologia .fg-card.fg-mb { margin-bottom: 10px; }
+
+            #profile-page-wide {
+                width: min(95vw, 100%) !important;
+                max-width: min(95vw, 100%) !important;
+                margin-left: auto;
+                margin-right: auto;
+                box-sizing: border-box;
+                padding-left: 12px;
+                padding-right: 12px;
+                overflow-x: clip;
+            }
+
+            #profile-page-wide .profile-university-entry {
+                border: 1px solid #e6eef3;
+                border-radius: 10px;
+                padding: 10px;
+                margin-bottom: 8px;
+            }
+
+            .gb-perinatologia .gb-extra-study-panel {
+                width: 80% !important;
+                max-width: 80% !important;
+                margin: 10px auto 3%;
+                padding: 12px;
+                border: 1px solid var(--gb-border-strong);
+                border-radius: 12px;
+                background: var(--gb-surface);
+                box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18), 0 6px 14px rgba(15, 23, 42, 0.14);
+            }
+
+            .gb-perinatologia .gb-extra-study-panel .fg-table {
+                width: 100%;
+            }
+
+            @media (max-width: 1024px) {
+                .gb-perinatologia .gb-extra-study-panel {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                }
+            }
+            .gb-perinatologia .fg-overflow {
+                overflow-x: auto;
+                overflow-y: hidden;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .gb-perinatologia .fg-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 2px 8px;
+                border-radius: 999px;
+                font-size: .72rem;
+                font-weight: 900;
+                letter-spacing: .2px;
+                line-height: 1.4;
+                border: 1px solid transparent;
+                vertical-align: middle;
+                white-space: nowrap;
+                max-width: 210px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                min-width: 0;
+            }
+
+            .gb-perinatologia .fg-nowrap {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                flex-wrap: nowrap;
+                white-space: nowrap;
+                max-width: 100%;
+                min-width: 0;
+            }
+
+            .gb-perinatologia .fg-badge--green {
+                background: #e7f7ee;
+                color: #065f46;
+                border-color: rgba(16,185,129,.35);
+            }
+            .gb-perinatologia .fg-badge--yellow {
+                background: #fff7ed;
+                color: #92400e;
+                border-color: rgba(245,158,11,.45);
+            }
+            .gb-perinatologia .fg-badge--red {
+                background: #fee2e2;
+                color: #991b1b;
+                border-color: rgba(248,113,113,.55);
+            }
+
+            /* Equal column layout helper (used by T2 biometrics) */
+            .gb-perinatologia table.fg-table.fg-table--equal-3 { table-layout: fixed; }
+            .gb-perinatologia table.fg-table.fg-table--equal-3 col { width: 33.333%; }
+
+            .gb-perinatologia .fg-card-header {
+                padding: 7px 10px;
+                border-bottom: 1px solid var(--gb-border);
+                font-weight: 900;
+                text-transform: uppercase;
+                letter-spacing: .2px;
+                background: var(--gb-surface-2);
+                color: var(--gb-accent-2);
+            }
+
+            .gb-perinatologia .fg-subheader {
+                padding: 6px 10px;
+                font-weight: 900;
+                text-transform: uppercase;
+                letter-spacing: .2px;
+                background: var(--gb-surface-2);
+                border-top: 1px solid var(--gb-border);
+                border-bottom: 1px solid var(--gb-border);
+                color: var(--gb-accent-2);
+            }
+
+            /* Override global table styles ONLY for our Figma tables */
+            .gb-perinatologia table.fg-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 0;
+                border-radius: 0;
+                overflow: visible;
+                box-shadow: none;
+                background: transparent;
+            }
+
+            .gb-perinatologia table.fg-table th,
+            .gb-perinatologia table.fg-table td {
+                padding: 6px 8px;
+                text-align: left;
+                border: 1px solid var(--gb-border);
+                vertical-align: middle;
+            }
+
+            .gb-perinatologia table.fg-table .fg-th {
+                background: var(--gb-surface-2);
+                color: var(--gb-accent-2);
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: .2px;
+                font-size: .78rem;
+            }
+
+            .gb-perinatologia table.fg-table .fg-th--center { text-align: center; }
+
+            .gb-perinatologia table.fg-table tr:nth-child(even) { background: transparent; }
+            .gb-perinatologia table.fg-table tbody tr {
+                transition: background-color .12s ease-in-out, box-shadow .12s ease-in-out;
+            }
+            .gb-perinatologia table.fg-table tbody tr:hover {
+                background: #eef2f7;
+                box-shadow: inset 0 0 0 9999px rgba(15, 23, 42, 0.03);
+            }
+
+            .gb-perinatologia .fg-td--l,
+            .gb-perinatologia .fg-th--l { border-left-width: 2px; }
+
+            .gb-perinatologia .fg-k { font-weight: 800; white-space: nowrap; margin-right: 6px; color: var(--gb-text); }
+
+            /* Inputs */
+            .gb-perinatologia .fg-input {
+                display: block;
+                width: 100%;
+                padding: 5px 8px;
+                border: 1px solid var(--gb-border-strong);
+                border-radius: 10px;
+                background: var(--gb-surface-2);
+                font-size: .85rem;
+            }
+
+            .gb-perinatologia .fg-input:focus {
+                outline: none;
+                border-color: var(--gb-accent);
+                background: var(--gb-surface);
+                box-shadow: 0 0 0 3px rgba(69, 123, 157, 0.18);
+            }
+
+            .gb-perinatologia .fg-input--inline {
+                display: inline-block;
+                width: auto;
+                margin: 0 0 0 5px;
+                vertical-align: middle;
+            }
+
+            .gb-perinatologia .fg-inline-group { display: inline-flex; align-items: center; gap: 8px; margin-left: 6px; }
+
+            /* Cuando el inline-flex envuelve a una 2da línea, evita que queden pegados */
+            .gb-perinatologia .fg-inline-group--wrap-gap { flex-wrap: wrap; row-gap: 2%; }
+
+            /* Separación leve (porcentaje) */
+            .gb-perinatologia .fg-mt-1p { margin-top: 1%; }
+
+            /* Simple width helpers (approx de Tailwind w-*) */
+            .gb-perinatologia .fg-w-12 { width: 3.0rem; }
+            .gb-perinatologia .fg-w-16 { width: 4.0rem; }
+            .gb-perinatologia .fg-w-20 { width: 5.0rem; }
+            .gb-perinatologia .fg-w-24 { width: 6.0rem; }
+            .gb-perinatologia .fg-w-32 { width: 8.0rem; }
+            .gb-perinatologia .fg-w-36 { width: 9.0rem; }
+            .gb-perinatologia .fg-w-48 { width: 12.0rem; }
+            .gb-perinatologia .fg-w-56 { width: 14.0rem; }
+            .gb-perinatologia .fg-w-64 { width: 16.0rem; }
+            .gb-perinatologia .fg-w-50 { width: 50%; }
+            .gb-perinatologia .fg-w-60 { width: 60%; }
+
+            .gb-perinatologia .fg-ml-2 { margin-left: .5rem; }
+            .gb-perinatologia .fg-ml-4 { margin-left: 1rem; }
+            .gb-perinatologia .fg-mt-1 { margin-top: .25rem; }
+
+            /* Main title */
+            .gb-perinatologia .fg-main-title {
+                margin: 12px 0 10px;
+                text-align: center;
+                font-weight: 900;
+                text-transform: uppercase;
+                letter-spacing: .15px;
+                color: #111827;
+            }
+
+            /* Heading overrides (the global .section-title is greenish; we keep this area light-blue) */
+            .gb-perinatologia h2.section-title,
+            .gb-perinatologia h3.section-title {
+                color: var(--gb-accent-2);
+            }
+
+            .gb-perinatologia .fg-underline { border-bottom: 2px solid #111827; padding-bottom: 2px; }
+
+            /* Doctor header */
+            .gb-perinatologia .fg-doctor-row { display: grid; grid-template-columns: 1.3fr 1.4fr 1fr; gap: 10px; padding: 10px; }
+            .gb-perinatologia .fg-doctor-col--left { display: grid; grid-template-columns: 84px 1fr; gap: 10px; }
+
+            .gb-perinatologia .fg-avatar {
+                width: 60px;
+                height: 60px;
+                border-radius: 999px;
+                background: linear-gradient(135deg, var(--gb-accent) 0%, var(--gb-accent-2) 100%);
+                display: grid;
+                place-items: center;
+                color: #fff;
+            }
+            .gb-perinatologia .fg-avatar-small { font-size: .75rem; font-weight: 800; line-height: 1; }
+            .gb-perinatologia .fg-avatar-big { font-size: 1.15rem; font-weight: 900; line-height: 1.1; }
+            .gb-perinatologia .fg-doctor-name { font-size: 1.0rem; font-weight: 900; color: #111827; margin-bottom: 3px; }
+            .gb-perinatologia .fg-doctor-lines { font-size: .8rem; color: #111827; }
+            .gb-perinatologia .fg-doctor-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; color: #374151; font-weight: 700; }
+            .gb-perinatologia .fg-doctor-services { font-size: .8rem; color: #111827; }
+            .gb-perinatologia .fg-contact { font-size: .8rem; color: #111827; }
+            .gb-perinatologia .fg-contact-row { display: flex; align-items: center; gap: 8px; margin-top: 1%; margin-bottom: 1%; }
+            .gb-perinatologia .fg-contact-ic { width: 22px; display: inline-flex; justify-content: center; }
+            .gb-perinatologia .fg-contact-ic-img { width: 16px; height: 16px; object-fit: contain; display: inline-block; }
+
+            @media (max-width: 980px){
+                .gb-perinatologia .fg-doctor-row { grid-template-columns: 1fr; }
+                .gb-perinatologia .fg-doctor-col--left { grid-template-columns: 72px 1fr; }
+            }
+
+            /* Responsive tweaks (Perinatología only) */
+            @media (max-width: 768px){
+                .gb-peri-toolbar {
+                    flex-direction: column;
+                    align-items: stretch;
+                }
+                .gb-peri-view-toggle { flex-wrap: wrap; }
+            }
+
+            @media (max-width: 480px){
+                .gb-perinatologia-shell { padding: 14px 12px 12px; }
+                .gb-peri-title { font-size: 1.05rem; }
+                .gb-perinatologia .fg-inline-group { flex-wrap: wrap; margin-left: 0; }
+                .gb-perinatologia .fg-input--inline { margin-left: 0; }
+            }
+
+            /* Traditional blocks */
+            .gb-perinatologia .fg-trad-wrap { display: grid; gap: 10px; }
+            .gb-perinatologia .fg-trad-sep {
+                border: 0;
+                border-top: 1px solid var(--gb-border);
+                margin: 0;
+            }
+            .gb-perinatologia .fg-trad-section {
+                background: var(--gb-surface);
+                border: 1px solid var(--gb-border);
+                border-radius: 14px;
+                padding: 10px;
+                box-shadow: var(--gb-shadow-sm);
+            }
+
+            .gb-perinatologia .fg-trad-h {
+                margin: 0 0 10px;
+                color: var(--gb-accent-2);
+                font-weight: 900;
+                font-size: 1.0rem;
+            }
+
+            .gb-perinatologia .fg-grid { display: grid; gap: 12px; }
+            .gb-perinatologia .fg-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            @media (max-width: 900px){ .gb-perinatologia .fg-grid--3 { grid-template-columns: 1fr; } }
+
+            .gb-perinatologia .fg-label { font-weight: 800; color: var(--gb-muted); font-size: .82rem; }
+
+            /* --- TraditionalFormView (Figma) layout --- */
+            .gb-perinatologia .tf-card {
+                background: var(--gb-surface);
+                border: 1px solid var(--gb-border);
+                border-radius: 14px;
+                padding: 16px;
+                display: grid;
+                gap: 22px;
+                box-shadow: var(--gb-shadow-sm);
+            }
+
+            .gb-perinatologia .tf-section { display: block; }
+
+            .gb-perinatologia .tf-h2 {
+                margin: 0 0 14px;
+                padding-bottom: 8px;
+                border-bottom: 2px solid var(--gb-accent-soft);
+                color: var(--gb-accent-2);
+                font-weight: 900;
+                font-size: 1.0rem;
+            }
+
+            .gb-perinatologia .tf-h3 {
+                margin: 14px 0 10px;
+                color: var(--gb-accent-2);
+                font-weight: 900;
+                font-size: .95rem;
+            }
+
+            .gb-perinatologia .tf-label {
+                display: block;
+                font-weight: 800;
+                color: var(--gb-muted);
+                font-size: .82rem;
+            }
+
+            .gb-perinatologia .tf-field .fg-input,
+            .gb-perinatologia .tf-field select.fg-input,
+            .gb-perinatologia .tf-field textarea.tf-textarea {
+                margin-top: 4px;
+            }
+
+            .gb-perinatologia .tf-textarea {
+                display: block;
+                width: 100%;
+                padding: 8px 10px;
+                border: 1px solid var(--gb-border-strong);
+                border-radius: 12px;
+                background: var(--gb-surface-2);
+                font-size: .85rem;
+                resize: vertical;
+            }
+            .gb-perinatologia .tf-textarea:focus {
+                outline: none;
+                border-color: var(--gb-accent);
+                background: var(--gb-surface);
+                box-shadow: 0 0 0 3px rgba(69, 123, 157, 0.18);
+            }
+
+            .gb-perinatologia .tf-grid { display: grid; gap: 14px; }
+            .gb-perinatologia .tf-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .gb-perinatologia .tf-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .gb-perinatologia .tf-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            @media (max-width: 980px){
+                .gb-perinatologia .tf-grid--4 { grid-template-columns: 1fr 1fr; }
+            }
+            @media (max-width: 740px){
+                .gb-perinatologia .tf-grid--2,
+                .gb-perinatologia .tf-grid--3,
+                .gb-perinatologia .tf-grid--4 { grid-template-columns: 1fr; }
+            }
+
+            .gb-perinatologia .tf-inline-2 {
+                margin-top: 4px;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            @media (max-width: 740px){ .gb-perinatologia .tf-inline-2 { grid-template-columns: 1fr; } }
+            .gb-perinatologia .tf-inline-2 .fg-input { margin-top: 0; }
+
+            .gb-perinatologia .tf-mb { margin-bottom: 14px; }
+            .gb-perinatologia .tf-mt { margin-top: 12px; }
+
+            /* Doppler tables (Figma-like) */
+            .gb-perinatologia .tf-tablewrap {
+                background: var(--gb-surface);
+                border: 1px solid var(--gb-border);
+                border-radius: 14px;
+                overflow-x: auto;
+                overflow-y: hidden;
+                -webkit-overflow-scrolling: touch;
+                box-shadow: var(--gb-shadow-sm);
+            }
+            .gb-perinatologia .tf-table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            .gb-perinatologia .tf-th {
+                background: var(--gb-surface-2);
+                color: var(--gb-accent-2);
+                font-weight: 900;
+                font-size: .82rem;
+                padding: 10px;
+                border-right: 1px solid var(--gb-border);
+                text-align: center;
+            }
+            .gb-perinatologia .tf-th:last-child { border-right: 0; }
+            .gb-perinatologia .tf-th--left { text-align: left; }
+            .gb-perinatologia .tf-td {
+                padding: 8px 10px;
+                border-top: 1px solid var(--gb-border);
+                border-right: 1px solid var(--gb-border);
+                text-align: center;
+                vertical-align: middle;
+            }
+            .gb-perinatologia .tf-td:last-child { border-right: 0; }
+            .gb-perinatologia .tf-td--left { text-align: left; font-weight: 800; color: #111827; }
+
+            .gb-perinatologia .tf-table tbody tr {
+                transition: background-color .12s ease-in-out, box-shadow .12s ease-in-out;
+            }
+            .gb-perinatologia .tf-table tbody tr:hover {
+                background: #eef2f7;
+                box-shadow: inset 0 0 0 9999px rgba(15, 23, 42, 0.03);
+            }
+
+            .gb-perinatologia .tf-input--sm {
+                padding: 4px 8px;
+                font-size: .85rem;
+                border-radius: 10px;
+            }
+
+            /* Conclusions dropdown/list */
+            .gb-perinatologia input[type="hidden"] { display: none; }
+
+            .gb-perinatologia .fg-conc-head {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin-bottom: 8px;
+            }
+
+            .gb-perinatologia .fg-conc-head [data-gb-preset-wrap],
+            .gb-perinatologia .fg-conc-comments [data-gb-preset-wrap] {
+                width: 100%;
+                min-width: 0;
+                justify-content: flex-end;
+            }
+
+            .gb-perinatologia [data-gb-preset-wrap] > select[data-gb-preset-key] {
+                flex: 1 1 320px;
+                min-width: 0;
+                max-width: 100%;
+            }
+
+            .gb-perinatologia .fg-conc-title {
+                font-weight: 900;
+                color: var(--gb-accent-2);
+            }
+            .gb-perinatologia .fg-conc-title--muted { color: var(--gb-accent); }
+
+            .gb-perinatologia .fg-btn-add {
+                background: linear-gradient(135deg, var(--gb-accent) 0%, var(--gb-accent-2) 100%);
+                color: #fff;
+                border: none;
+                border-radius: 10px;
+                padding: 6px 10px;
+                font-weight: 800;
+                cursor: pointer;
+                box-shadow: var(--gb-shadow-sm);
+            }
+
+            .gb-perinatologia .fg-btn-add.gb-btn-preset-create {
+                background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+                color: #111827;
+            }
+
+            .gb-perinatologia .fg-btn-add:hover { filter: brightness(1.02); transform: translateY(-0.5px); }
+
+            .gb-perinatologia .fg-preset-link {
+                color: var(--gb-accent-2);
+                font-weight: 800;
+                text-decoration: underline;
+                text-decoration-thickness: 1px;
+                text-underline-offset: 2px;
+                cursor: pointer;
+            }
+
+            .gb-perinatologia .fg-preset-link.gb-btn-preset-create {
+                color: #b45309;
+            }
+
+            .gb-perinatologia .fg-preset-link:hover {
+                filter: brightness(0.9);
+            }
+
+            .gb-perinatologia .fg-conc-dropdown {
+                border: 1px solid var(--gb-border);
+                border-radius: 14px;
+                background: var(--gb-surface);
+                max-height: 220px;
+                overflow: auto;
+                box-shadow: var(--gb-shadow);
+                margin-bottom: 10px;
+            }
+
+            .gb-perinatologia .fg-conc-dd-item {
+                padding: 8px 10px;
+                cursor: pointer;
+                border-bottom: 1px solid var(--gb-border);
+                font-size: .85rem;
+            }
+
+            .gb-perinatologia .fg-conc-dd-item:hover { background: var(--gb-surface-2); }
+
+            .gb-perinatologia .fg-conc-list { display: grid; gap: 8px; margin: 10px 0 12px; }
+
+            .gb-perinatologia .fg-conc-item {
+                display: grid;
+                grid-template-columns: max-content minmax(0, 1fr);
+                align-items: start;
+                gap: 8px;
+                border: 1px solid var(--gb-border);
+                border-radius: 12px;
+                padding: 8px 8px;
+                background: var(--gb-surface-2);
+                min-width: 0;
+            }
+
+            .gb-perinatologia .fg-btn-del {
+                width: 24px;
+                height: 24px;
+                border-radius: 7px;
+                border: none;
+                background: var(--gb-surface);
+                cursor: pointer;
+                font-weight: 900;
+                color: var(--gb-accent-2);
+                border: 1px solid var(--gb-border);
+            }
+
+            .gb-perinatologia .fg-btn-del:hover { background: rgba(168, 218, 220, 0.25); }
+
+            .gb-perinatologia .fg-conc-text {
+                font-size: .85rem;
+                color: #111827;
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+                min-width: 0;
+                width: 100%;
+                resize: vertical;
+                line-height: 1.35;
+            }
+
+            .gb-perinatologia .fg-textarea {
+                width: 100%;
+                padding: 8px 10px;
+                border-radius: 12px;
+                border: 1px solid var(--gb-border-strong);
+                background: var(--gb-surface-2);
+                font-size: .85rem;
+            }
+
+            .gb-perinatologia .fg-textarea:focus {
+                outline: none;
+                border-color: var(--gb-accent);
+                background: var(--gb-surface);
+                box-shadow: 0 0 0 3px rgba(69, 123, 157, 0.18);
+            }
+
+            /* Actions buttons (Bootstrap) scoped styling */
+            .gb-perinatologia .btn-primary {
+                background: linear-gradient(135deg, var(--gb-accent) 0%, var(--gb-accent-2) 100%);
+                border: none;
+                box-shadow: var(--gb-shadow-sm);
+                border-radius: 10px;
+                font-weight: 800;
+            }
+            .gb-perinatologia .btn-primary:hover { filter: brightness(1.02); box-shadow: var(--gb-shadow); }
+            .gb-perinatologia .btn-outline-secondary,
+            .gb-perinatologia .btn-outline-danger,
+            .gb-perinatologia .btn-danger {
+                border-radius: 10px;
+                font-weight: 800;
+            }
+
+            .gb-perinatologia .fg-conc-comments { margin-top: 10px; }
+
+/*::::::::::::: Growth Charts Popup Overlay (reuse vaccine modal look) :::::::::::*/
+#growth-popup {position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:center; justify-content:center; z-index:1225; padding:20px;}
+#growth-popup.show {display:flex;}
+.growth-popup-content {background:#fff; max-width:1000px; width:92%; max-height:90%; overflow:auto; border-radius:12px; padding:20px 22px; box-shadow:0 8px 24px rgba(0,0,0,.28); position:relative;}
+.growth-popup-close {position:absolute; top:8px; right:12px; background:transparent; border:none; font-size:2rem; line-height:1; cursor:pointer; color:#444;}
+.growth-tabs {display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:0 0 12px;}
+.growth-tabs button {padding:6px 10px; border:none; border-bottom:3px solid transparent; background:#FFFFFF; color:#1D3557; border-radius:6px; cursor:pointer;}
+.growth-tabs button.active {border-bottom-color:#1D3557;}
+.growth-legend {font-size:.8rem; color:#374151; text-align:center; margin-bottom:8px;}
+
+/* ===== Notificaciones (Dashboard) ===== */
+.notif-dropdown { min-width: 360px; max-height: 420px; overflow:auto; border-radius: 10px; opacity:0; transform: translateY(6px); pointer-events:none; transition: opacity .18s ease, transform .18s ease; }
+.notif-dropdown.show { opacity:1; transform: translateY(0); pointer-events:auto; }
+.notif-item { cursor:pointer; }
+.notif-item:hover { background: #f8f9fa; }
+.notif-item.unread .notif-title { font-weight: 600; }
+.notif-item .notif-time { font-size: .8rem; color: #6c757d; }
+.notif-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35); display:none; align-items: center; justify-content: center; z-index: 1050; }
+.notif-modal-backdrop.show { display:flex; animation: fadeIn .18s ease; }
+.notif-modal { background:#fff; width: min(560px, 92vw); border-radius: 14px; box-shadow: 0 10px 28px rgba(0,0,0,.18); transform: scale(.96); opacity:.0; transition: transform .18s ease, opacity .18s ease; position:relative; z-index:1; }
+.notif-modal.show { transform: scale(1); opacity: 1; }
+@keyframes fadeIn { from{ opacity:0 } to { opacity:1 } }
+
+/* Toasts (dashboard notifications) */
+#toast-root { position: fixed; right: 16px; bottom: 16px; z-index: 2000; display: flex; flex-direction: column; gap: 8px; }
+.toast-wrap { opacity: 0; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease; }
+.toast-wrap.show { opacity: 1; transform: translateY(0); }
+.toast-item { padding: 10px 14px; border-radius: 8px; color: #fff; box-shadow: 0 4px 16px rgba(0,0,0,.18); font-size: .9rem; }
+.toast-item.info { background: #1a237e; }
+.toast-item.success { background: #2e7d32; }
+.toast-item.warning { background: #ef6c00; }
+.toast-item.error { background: #c62828; }

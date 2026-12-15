@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Prescriba · {{ 'Patients' if sandbox_lang == 'en' else 'Pacientes' }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <div>
+    <h3 class="fw-bold mb-0" style="color:#144B5C;">{{ 'Encrypted Patient Directory' if sandbox_lang == 'en' else 'Directorio Cifrado de Pacientes' }}</h3>
+    <p class="small text-muted mb-0">
+      {{ 'Search by name or exact DNI via HMAC-SHA256 Blind Index (paginated ORM query, zero SQLi).' if sandbox_lang == 'en' else 'Búsqueda por nombre o DNI exacto mediante Blind Index HMAC-SHA256 (ORM paginado, cero SQLi).' }}
+    </p>
+  </div>
+  <form method="get" class="d-flex gap-2">
+    <input type="text" name="q" value="{{ query }}" class="form-control form-control-sm" placeholder="{{ 'Name or DNI...' if sandbox_lang == 'en' else 'Nombre o DNI...' }}">
+    <button type="submit" class="btn btn-sm btn-primary">{{ 'Search' if sandbox_lang == 'en' else 'Buscar' }}</button>
+  </form>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card prescriba-card shadow-sm">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>{{ 'Patient' if sandbox_lang == 'en' else 'Paciente' }}</th>
+              <th>{{ 'Age' if sandbox_lang == 'en' else 'Edad' }}</th>
+              {% if role_val != 'assistant' %}
+              <th>DNI (AES-GCM)</th>
+              <th>{{ 'Clinical Actions' if sandbox_lang == 'en' else 'Acciones Clínicas' }}</th>
+              {% endif %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in pagination.items %}
+            <tr>
+              <td>
+                <div class="fw-semibold">{{ p.full_name }}</div>
+                <div class="small text-muted">{{ p.gender or '—' }}</div>
+              </td>
+              <td>{{ p.age or '—' }}</td>
+              {% if role_val != 'assistant' %}
+              <td><code>{{ p.patient_dni or '—' }}</code></td>
+              <td class="d-flex flex-wrap gap-1">
+                {% if spec_code == 'PED' %}
+                <a href="{{ url_for('pediatria.patient_detail', patient_id=p.id) }}" class="btn btn-sm btn-outline-primary">Pediatría & OMS</a>
+                {% elif spec_code == 'OPT' %}
+                <a href="{{ url_for('optometry.new_consultation', patient_id=p.id) }}" class="btn btn-sm btn-outline-primary">Consulta RX</a>
+                {% elif spec_code == 'PERI' %}
+                <a href="{{ url_for('ginecobstetra.new_study', patient_id=p.id) }}" class="btn btn-sm btn-outline-primary">Estudio Eco</a>
+                {% endif %}
+                <form method="post" action="{{ url_for('core.issue_patient_portal_token', patient_id=p.id) }}" class="d-inline">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+                  <button type="submit" class="btn btn-sm btn-outline-info">Token Portal</button>
+                </form>
+              </td>
+              {% endif %}
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="text-center text-muted py-4">No se encontraron pacientes.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card prescriba-card shadow-sm p-3">
+      <h6 class="fw-bold mb-3" style="color:#144B5C;">{{ 'Register Synthetic Patient' if sandbox_lang == 'en' else 'Nuevo Paciente Sintético' }}</h6>
+      <form method="post" action="{{ url_for('core.patients_list') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+        <div class="mb-2">
+          <label class="form-label small fw-semibold">Nombre</label>
+          <input type="text" name="name" class="form-control form-control-sm" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label small fw-semibold">Apellido</label>
+          <input type="text" name="last_name" class="form-control form-control-sm" required>
+        </div>
+        <div class="row g-2 mb-2">
+          <div class="col-6">
+            <label class="form-label small fw-semibold">Fecha Nac.</label>
+            <input type="date" name="birth_date" class="form-control form-control-sm">
+          </div>
+          <div class="col-6">
+            <label class="form-label small fw-semibold">Sexo</label>
+            <select name="gender" class="form-select form-select-sm">
+              <option value="Femenino">Femenino</option>
+              <option value="Masculino">Masculino</option>
+            </select>
+          </div>
+        </div>
+        <div class="mb-2">
+          <label class="form-label small fw-semibold">DNI (Cifrado AES-GCM + Blind Index)</label>
+          <input type="text" name="patient_dni" class="form-control form-control-sm" placeholder="DEMO-901234">
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Alergias (Cifrado)</label>
+          <input type="text" name="allergies" class="form-control form-control-sm" placeholder="Ninguna conocida">
+        </div>
+        <button type="submit" class="btn btn-sm btn-primary w-100">Guardar Paciente</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
