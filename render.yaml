@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: prescriba-demo-sandbox
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 1 -k gthread --threads 4 --timeout 120 --preload wsgi:app
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: FLASK_CONFIG
+        value: demo_sandbox
+      - key: SANDBOX_MODE
+        value: "1"
+      - key: DEMO_AUTO_RESET_HOURS
+        value: "4"
+      - key: DISABLE_TALISMAN
+        value: "0"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ENCRYPTION_KEYS
+        value: "v1:ZGVtby1wcmVzY3JpYmEtYWVzMjU2LWtleS12MS0zMmI=;v2:ZGVtby1wcmVzY3JpYmEtYWVzMjU2LWtleS12Mi0zMmI="
+      - key: ACTIVE_KEY_ID
+        value: v2
+      - key: BLIND_INDEX_PEPPER
+        value: demo-sandbox-blind-index-pepper-32b
